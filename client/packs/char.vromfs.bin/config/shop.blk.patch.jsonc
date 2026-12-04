@@ -1,0 +1,4950 @@
+{
+  "ops": [
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_lvt_a_4"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_m3a1_stuart_nvidia"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_m24_chaffee_tl"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_m901_itv"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_xm1_chrysler"
+      ],
+      "name": "showByPlatform"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_m551_football"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_m1a1_abrams_yt_cup_2019"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_m1a1_aim_abrams"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_sl_amraam_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[5]",
+        "us_nasams_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_lvt_a_1_trb"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_m8_greyhound"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_m8_scott_snowball"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_lvt_4_zis_2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_m5a1_stuart_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_m8a1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_t18_e2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_t55e1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_t86"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_m18_hellcat_black_cat_race"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_m551_76"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_t30"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_m6a2e1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_magach_3"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_efv_p1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_merkava_mk_1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_merkava_mk_2b_late"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_xm_8"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_ccvl"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_m60a3_slep"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_losat_ccv"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_ags_teledyne"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_merkava_mk_3d"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "helicopters",
+        "range[3]",
+        "h_34"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "helicopters",
+        "range[3]",
+        "h_34_killstreak"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "helicopters",
+        "range[3]",
+        "ah_64a_greece_usa"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "helicopters",
+        "range[3]",
+        "ah_64a_peten"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "helicopters",
+        "range[3]",
+        "ah_56a"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "helicopters",
+        "range[3]",
+        "yah_64"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "helicopters",
+        "range[3]",
+        "ah_1f_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "helicopters",
+        "range[3]",
+        "ah_64a_killstreak"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "p-36c_rb"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "soc_1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "o3u_1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "os2u_1_naval"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "p-40e_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "p-51a_tl"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "p-38g_metal"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "douglas_a_1h"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "a_4e_early"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "f_117"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "ucav_mq_1_predator"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "f_4e_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "nt_f_4e"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "nt_a_7e"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "nt_a_10a_early"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "nt_a_6e_tram"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[5]",
+        "nt_b_52h"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "p-26a_34"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "p-36a_rasmussen"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "sc_1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f2a-1_nvidia"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "p-40c"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "p-43a-1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "pbm_3"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "xf5f"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "pbm_5a"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "p-61a_1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "pv_2d"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "p-63c-5_kingcobra_animal_version"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "p-38j_marge"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "a-26c"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "a-26c-45-dt"
+      ],
+      "name": "showByPlatform"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "xf5u_1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "p-59a"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f4u-4b_vmf_214"
+      ],
+      "name": "showByPlatform"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f4u-6_au-1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f2g-1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f7f3"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "fj_4b_agm_12b"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "b_52h"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f11f_1_late"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f4d_1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f_106a_1972"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f-5a"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "a_7k"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "uav_quadcopter"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "ucav_recon_micro"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "ucav_recon_micro_flir"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f_16xl"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]",
+        "f_14a_iriaf"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[3]",
+        "us_sub_tang"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[4]",
+        "us_destroyer_fletcher_bennion"
+      ],
+      "name": "showByPlatform"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[4]",
+        "us_cruiser_baltimore_class"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[4]",
+        "us_battleship_mississippi"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[5]",
+        "us_destroyer_somers_davis"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[5]",
+        "us_destroyer_porter_1944"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[5]",
+        "us_cruiser_omaha_class_detroit"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[5]",
+        "us_cruiser_des_moines_class_newport_news"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[5]",
+        "us_battleship_oklahoma"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "boats",
+        "range[3]",
+        "us_lcm_zippo"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "boats",
+        "range[3]",
+        "us_pt811"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "boats",
+        "range[4]",
+        "us_elco_80ft_pt109_boat"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "boats",
+        "range[4]",
+        "us_higgins_78ft_pt658"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "boats",
+        "range[4]",
+        "us_flagstaff_pgh1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[0]",
+        "germ_garford_putilov"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[1]",
+        "germ_beutepanzer_mk_iv"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[2]",
+        "germ_a7v"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_pzkpfw_35t_romania_mare"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_pzkpfw_II_ausf_C_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_pzkpfw_38t_Aufklarungspanzer"
+      ],
+      "name": "hideByPlatform"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_pzkpfw_III_ausf_J_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_sturmmorser_sturmtiger"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_panzerjager_tiger_P_elefant"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_panzerjager_panther_g2"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_leopard_c2_mexas"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_boxer_3105"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_vilkas"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_leopard_2pl"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_leopard_2a5_yt_cup_2019"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]",
+        "germ_iris_slm_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_sdkfz_251_10"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_sdkfz_234_1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_sdkfz_234_3"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_amd_35_kwk"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_wwi_group",
+        "germ_garford_putilov_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_wwi_group",
+        "germ_beutepanzer_mk_iv_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_wwi_group",
+        "germ_a7v_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_sdkfz_251_22"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_sdkfz_234_2_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "us_m4a2_1944_germ"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_kv_1B_finland"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_sdkfz_234_4"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_pzkpfw_VI_tiger_P"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_vsw_flak_41"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_pzkpfw_VI_ausf_h1_tiger_animal_version"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_pzkpfw_V_ersatz_m10"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_spz_12_3"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_pzkpfw_e_100"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_vt_1_2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_th_800_bismark"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_th_400"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_leopard_2av"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "army",
+        "range[6]",
+        "germ_leopard_2_pt14"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[0]",
+        "fokker_d7"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[1]",
+        "he51_group",
+        "he51c1_late"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "fiat_cr42_marcolin"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "he_112b_1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "bf-109e-3_tl"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "fw_190a_8_mistel"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "ju_88g_1_mistel"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "bf-109g-2_romania"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "he-177a-3"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "me-262a1_u1"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "hunter_f58_switzerland"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[5]",
+        "tornado_ids_de_mfg"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "he51b_2w"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "arado-196a-3"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "fw-189a-1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "zeppelin"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "he_112b_2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "h-75a-2_finland"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "bf-109e-7"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "bf-110c-6"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "sm_79_group",
+        "sm_79_1937"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "sm_79_group",
+        "sm_79_1942"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "hs-129b-2_romania"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "p-47d_luftwaffe"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "bv-155b-1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "ju-388j"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "fw-190c"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "he-162a-1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "me-262a-2a"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "f-4f"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "mig_23mf_germany"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[2]",
+        "germ_sub_type_21"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[3]",
+        "germ_destroyer_class1924_jaguar1941"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[3]",
+        "germ_battleship_ostfriesland"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[3]",
+        "germ_battleship_baden"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[4]",
+        "germ_destroyer_class1936a_z25"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[4]",
+        "germ_battlecruiser_mackensen_class"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "boats",
+        "range[3]",
+        "germ_s_100_s204_lang"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "boats",
+        "range[3]",
+        "germ_skr_pr50_karl_marx"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "boats",
+        "range[3]",
+        "germ_type143_bussard"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "boats",
+        "range[4]",
+        "germ_s_700_s_706"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "boats",
+        "range[4]",
+        "germ_s_700_s_701"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "boats",
+        "range[4]",
+        "germ_frigate_koln_lubeck"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[1]",
+        "ussr_is_2_1944_group",
+        "ussr_is_2_1944_321"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[3]",
+        "ussr_garford_putilov"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[5]",
+        "ussr_bt_7_1937_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[5]",
+        "ussr_t_34_1940_l_11"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[5]",
+        "ussr_bt_7a_f32"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[5]",
+        "ussr_t_34E"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[5]",
+        "ussr_bm_31_12"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[5]",
+        "ussr_type_65_aa"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[5]",
+        "ussr_t_34_85_zis_53_v80"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[5]",
+        "ussr_buk_m3_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_26E"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_rbt_5"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_ba_11"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_bt_7_m_816"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_su_76m_5st_kav_corps"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_su_76d"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_m3c"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_bm_13n"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_kv_8"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_a_12_mk_2_matilda_2A_F96"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_su_85a"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_kv_2_1940"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_kv_7_u13"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_kv_220"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_pzkpfw_V"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_44_po"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_object_248"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_type_62"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_2s19_m2"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_10a"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_pt_76_57"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_is_7"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_object_279"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_bmd_4"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_m551_football"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_bmp_2m"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_object_292"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_72m2_moderna"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_72b3_arena"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_80u_yt_cup_2019"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_80um2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_80uk"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_t_80u_race"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "helicopters",
+        "range[3]",
+        "mi_4av_killstreak"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "helicopters",
+        "range[3]",
+        "mi_35m_killstreak"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "helicopters",
+        "range[3]",
+        "mi_28n_killstreak"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "helicopters",
+        "range[3]",
+        "mi_35p"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[3]",
+        "po-2"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[3]",
+        "po-2_nw"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[4]",
+        "ar_group",
+        "sb_2m_103u"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[4]",
+        "ar_group",
+        "sb_2m_103_mv3"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[4]",
+        "er-2_group",
+        "er-2_m105_tat"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[4]",
+        "er-2_group",
+        "er-2_m105r_tat"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "tandem_mai"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "kor_1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "kor_2"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "lagg-3-4"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "yak_1_litvyak"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "p-39q_15"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "yak-3_eremin"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "mig-21_bis_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "su_22m3"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "mig_25pd"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "su_33"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[5]",
+        "mig_29m_9_15"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "mbr-2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "po-2m"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "tb_3_m17_32"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "lagg-3-23"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "i_29"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "il_2_m82"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "i_180"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "lagg-3-34"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "lagg-i-301"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "il_8_1944"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "tis_ma"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "itp_m1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "tu-2_early"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "p-63c-5_ussr"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "p-63a-10_ussr"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "su-8"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "yak-3t"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "bi"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "la_174"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "tu_95m"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "mig-21_pfm"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "su_25_558arz"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "ucav_orion"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "nt_mig_23mld"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "nt_su_24m"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "nt_su_25t"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "nt_tu_95m"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "ships",
+        "range[2]",
+        "ussr_destroyer_leningrad"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "ships",
+        "range[2]",
+        "ussr_cruiser_shcherbakov"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "ships",
+        "range[3]",
+        "ussr_cruiser_omaha_class_murmansk"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "ships",
+        "range[3]",
+        "ussr_cruiser_voroshilov"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "ships",
+        "range[3]",
+        "ussr_cruiser_maxim_gorky"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "ships",
+        "range[3]",
+        "ussr_battleship_oktyabrskaya_revolutsiya"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[3]",
+        "ussr_ya_5m"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[3]",
+        "ussr_pr_183_egypt_bm_21"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[3]",
+        "ussr_mbk_161_1943"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[3]",
+        "ussr_skr_pr35"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[4]",
+        "ussr_g5_rct"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[4]",
+        "ussr_1124_rct"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[4]",
+        "ussr_mpk_122bis"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[4]",
+        "ussr_mpk_201k"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[4]",
+        "ussr_pr_205pe_k225"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "boats",
+        "range[4]",
+        "ussr_pr_206_race"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[4]",
+        "uk_mark_v"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[5]",
+        "uk_armored_car_aec_mk_2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[5]",
+        "uk_ram_90mm_aa"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[5]",
+        "uk_vickers_gbt_155"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[5]",
+        "uk_centurion_mk_3_ss11"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[5]",
+        "uk_centurion_mk_5_raac"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[5]",
+        "uk_sky_sabre_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_a_13_mk2_1939"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_alecto_mk_1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_entente_group",
+        "uk_garford_putilov_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_entente_group",
+        "uk_saint_chamond_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_entente_group",
+        "uk_mark_v_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_mk1_grant"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_matilda_hedgehog"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_churchill_avre"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_ac1_sentinel"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_a_33_excelsior"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_a_22f_mk_7_churchill_crocodile"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_a_34_comet_iron_duke"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_tog_2"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_centurion_mk_2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_fv107_scimitar_mk2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_centurion_shot_kal_d"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_shir_2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_t_90s_bheeshma"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_boxer_crv_block2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_challenger_II_yt_cup_2019"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[6]",
+        "uk_m1a1_aim_abrams"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "helicopters",
+        "range[2]",
+        "super_hind_mk3"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[1]",
+        "gladiator_mk2_france"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[1]",
+        "gladiator_mk2_silver"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[4]",
+        "hp_12"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "osprey_mk4"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "walrus_mk1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "fairey_3f_mk3b"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "b_48_firecrest"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "d_520"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "d_521"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "spitfire_mk5b_float"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "strikemaster_mk88"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[5]",
+        "harrier_frs1"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "swordfish_mk2"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "spad_13_event"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "beaufighter_mk1_40mm"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "boston_mk_1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "db_7"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "f4f-4_martlet_mk4"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "mosquito_b_mk16"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "whirlwind_p9"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "spitfire_mk9c_4cannons"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "marut_mk1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "buccaneer_s1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "jaguar_is"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "ships",
+        "range[3]",
+        "uk_destroyer_tribal_mohawk"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "ships",
+        "range[3]",
+        "uk_cruiser_liverpool"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "ships",
+        "range[3]",
+        "uk_battlecruiser_renown"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "ships",
+        "range[3]",
+        "uk_battleship_q_elizabet_class_barham"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "ships",
+        "range[4]",
+        "uk_destroyer_g_garland"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "ships",
+        "range[4]",
+        "uk_destroyer_battle_cadiz"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "ships",
+        "range[4]",
+        "uk_cruiser_tiger"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "boats",
+        "range[2]",
+        "uk_gay_class_archer"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "boats",
+        "range[2]",
+        "uk_sgb_309"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "boats",
+        "range[3]",
+        "uk_higgins_78ft_mtb422"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "boats",
+        "range[3]",
+        "uk_dark_class_mtb_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "boats",
+        "range[3]",
+        "uk_frigate_river"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "army",
+        "range[5]",
+        "jp_pzkpfw_VI_ausf_e_tiger"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "army",
+        "range[5]",
+        "jp_type_5_ho_ri_prototype"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "army",
+        "range[5]",
+        "jp_icv_prototype"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "army",
+        "range[6]",
+        "jp_type_3_ka_chi"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "army",
+        "range[6]",
+        "jp_type_97_kai_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "army",
+        "range[6]",
+        "jp_type_81_tansam_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "army",
+        "range[6]",
+        "jp_type_03_chusam_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "helicopters",
+        "range[2]",
+        "ah_1s"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "helicopters",
+        "range[2]",
+        "ah_64d_lightweight_japan"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[1]",
+        "ki-10_group",
+        "ki_10_2_commander"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[5]",
+        "sb2c_5_thailand"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[5]",
+        "f-5e_fcu_thailand"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "e7k2"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "e8n2"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "aichi_e13a"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "ki_48_2_otsu"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "ki_21_1hei"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "b7a2_homare_23"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "a6m6c"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "ki_94_2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]",
+        "j6k1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[3]",
+        "jp_destroyer_yugure"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[3]",
+        "jp_destroyer_shimakaze"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[3]",
+        "jp_battlecruiser_kirishima"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[4]",
+        "jp_destroyer_hayanami"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[4]",
+        "jp_destroyer_yuudachi"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[4]",
+        "jp_destroyer_suzutsuki"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[4]",
+        "jp_armoredcruiser_kurama"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[4]",
+        "jp_battlecruiser_haruna"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[4]",
+        "jp_battleship_tosa"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "boats",
+        "range[2]",
+        "jp_t51a"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "boats",
+        "range[2]",
+        "jp_escort_hiburi_class_shisaka"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[0]",
+        "cn_76_211_group",
+        "cn_pt_76"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[4]",
+        "cn_type_64"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[4]",
+        "cn_object_122tm"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[4]",
+        "cn_qn506"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[4]",
+        "cn_vt_5"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[4]",
+        "cn_oplot_t"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[5]",
+        "cn_bt_5"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[5]",
+        "cn_type_95_ha_go"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[5]",
+        "cn_wz_141"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[5]",
+        "cn_plz_83_130"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[5]",
+        "cn_ztz_96a_race"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[5]",
+        "cn_t_80ud_478be"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "helicopters",
+        "range[2]",
+        "z_10a"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[4]",
+        "h-75m_china"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[4]",
+        "f_6c_pakistan"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[4]",
+        "jf_17"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[5]",
+        "p-51c-11-nt_china"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[5]",
+        "a6m5_zero_china"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[5]",
+        "pe-2-359_china"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[5]",
+        "f_100f_china"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[5]",
+        "ucav_wing_loong_i"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[5]",
+        "it_samp_t_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_toldi_II_a"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_41m_turan_2"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_44m_zrinyi_1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_breda_52_autocannone"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_fiat_6616_ub"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_fiat_6614_firos"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_aubl_74_60_70m"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_c13_tua"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_freccia_hitfist_ows"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[5]",
+        "cr_32_bis"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[5]",
+        "re_2000_ga_ep"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[5]",
+        "iar_93b"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[6]",
+        "ro_43"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[6]",
+        "mc-202_d"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[6]",
+        "iar_81c_db_605"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[6]",
+        "bf-109f-4_hungary"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[6]",
+        "re_2005_vdm"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "ships",
+        "range[4]",
+        "it_destroyer_soldati_serie1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "ships",
+        "range[4]",
+        "it_cruiser_cadorna_class_cadorna"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "boats",
+        "range[2]",
+        "it_mc_485"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "boats",
+        "range[2]",
+        "it_albatros_class_f544"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "boats",
+        "range[3]",
+        "it_p493_freccia"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[1]",
+        "fr_saint_chamond"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[5]",
+        "fr_cv_9035_nl"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_amd_35_sa35"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_lvt_bofors"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_lorraine_155"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_amx_elc_901"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_m46_patton"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_panhard_ebr_1963"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_amx_50_surblinde"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_amx_50_1950"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "army",
+        "range[6]",
+        "fr_samp_t_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[1]",
+        "spad_13"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[5]",
+        "loire_130"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[5]",
+        "mb_152c1"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[5]",
+        "yak-9t_france"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[5]",
+        "f_16a_block_5_netherlands"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[5]",
+        "f_16a_block_15_ocu_belgium"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "late_298d"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "d_371_hs9"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "gl_832"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "mb_151c1"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "p-39q_25_france"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "p-51c-10_france"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "sb_25j_netherlands"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "fw-190a-8_france"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "f-84f_iaf"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "so_4050_vautour_2a_iaf"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "md_460_yt_cup_2019"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "jaguar_e"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "mirage_2000c_s4"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "ships",
+        "range[2]",
+        "fr_destroyer_le_fantasque_class_le_triomphant"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "ships",
+        "range[2]",
+        "fr_battleship_strasbourg"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "boats",
+        "range[2]",
+        "fr_arras_class_amiens"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "boats",
+        "range[3]",
+        "fr_trident_class_glaive_p671"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[5]",
+        "sw_ikv_73"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[5]",
+        "sw_kungstiger"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[5]",
+        "sw_t_80u"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[6]",
+        "sw_strv_m39_td"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[6]",
+        "sw_pbil_m40"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[6]",
+        "sw_bmp_2md"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[6]",
+        "sw_patria_bmp_3"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[6]",
+        "sw_patria_amv_ctcv_105"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[6]",
+        "sw_nasams_launcher"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "aviation",
+        "range[4]",
+        "p-51b_7_sweden"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "aviation",
+        "range[4]",
+        "saab_f35_wdns"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "aviation",
+        "range[4]",
+        "saab_jas39d"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "aviation",
+        "range[5]",
+        "j9_early"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "aviation",
+        "range[5]",
+        "vl_myrsky_2_late"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "aviation",
+        "range[5]",
+        "mosquito_j30_sweden"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "aviation",
+        "range[5]",
+        "f-5ag_norway"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_israel",
+        "army",
+        "range[4]",
+        "il_sholef"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_israel",
+        "army",
+        "range[4]",
+        "il_magach_6b_gal"
+      ],
+      "name": "reqFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_israel",
+        "aviation",
+        "range[4]",
+        "spitfire_lf_mk9c_cw_greece"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_israel",
+        "aviation",
+        "range[4]",
+        "meteor_frmk9_iaf"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_israel",
+        "aviation",
+        "range[4]",
+        "kfir_c10_colombia"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_israel",
+        "aviation",
+        "range[5]",
+        "kfir_c2"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_israel",
+        "aviation",
+        "range[5]",
+        "mig_21_2000_iaf"
+      ],
+      "name": "reqFeature"
+    }
+  ]
+}

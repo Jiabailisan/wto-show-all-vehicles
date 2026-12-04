@@ -1,0 +1,25 @@
+// Add an "Obtain Vehicle" entry to the vehicle right-click context menu (tech tree & slotbar)
+// Anchored in showMenu() so it is 100% load-order-independent with jiabailisan.vehicle-editor.
+{
+  "id": "jiabailisan-show-all-vehicles/unit-context-menu-obtain",
+  "title": "Add Obtain Vehicle entry to vehicle right-click context menu",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/unit/unitcontextmenu.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-showmenu.nut",
+          "replace": "replace-showmenu.nut"
+        }
+      ]
+    }
+  ]
+}
