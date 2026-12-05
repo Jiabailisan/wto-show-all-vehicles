@@ -4,14 +4,24 @@
  * - Client pack `config/shop.blk.patch.jsonc` removes visibility-hiding flags
  *   (`showOnlyWhenBought`, `hideFeature`, `reqFeature`, `showByPlatform`, `hideByPlatform`)
  *   without touching any price, gift, event, or squadron flags (normal buy flows stay 100% intact).
+ * - In `onDatasetsLoaded`, restores `onlyShownWhenOwned = true` in server memory for every
+ *   vehicle unhidden by `shop.blk.patch.jsonc`, so hidden/discontinued vehicles NEVER enter
+ *   AI bot pools (`battle-ranks.ts`) while remaining visible & obtainable in the client tech tree.
  * - Registers matching RPC `wto_mod.show_all_vehicles.grant` to add any non-`__wto_ai` vehicle
  *   directly into the player's `hangar` block in their profile and persist immediately.
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 interface BlkBlockView {
   name: string;
   params: Array<{ name: string; value: unknown }>;
   blocks: BlkBlockView[];
+}
+
+interface CatalogueVehicleView {
+  readonly name: string;
+  onlyShownWhenOwned?: boolean;
 }
 
 interface PlayerProfilesView {
@@ -30,12 +40,16 @@ interface ResearchRulesView {
 }
 
 interface ModContextView {
+  readonly modDir: string;
   readonly logger: {
     info(message: string): void;
     warn(message: string): void;
     error(message: string): void;
   };
   readonly hooks: {
+    onDatasetsLoaded(handler: (datasets: {
+      readonly vehicles?: CatalogueVehicleView[];
+    }) => void | Promise<void>): void;
     onCataloguesReady(handler: (catalogues: {
       readonly profiles?: unknown;
       readonly research?: unknown;
@@ -55,6 +69,26 @@ interface ModContextView {
   };
 }
 
+function loadUnhiddenVehicleIds(modDir: string): Set<string> {
+  const ids = new Set<string>();
+  const patchPath = join(modDir, 'client', 'packs', 'char.vromfs.bin', 'config', 'shop.blk.patch.jsonc');
+  if (!existsSync(patchPath)) return ids;
+  try {
+    const parsed = JSON.parse(readFileSync(patchPath, 'utf8')) as {
+      ops?: Array<{ op?: string; path?: string[]; name?: string }>;
+    };
+    for (const op of parsed.ops ?? []) {
+      if (op.op !== 'removeParam' || !Array.isArray(op.path) || op.path.length === 0) continue;
+      const last = op.path[op.path.length - 1] ?? '';
+      const unitId = last.replace(/\[\d+\]$/, '').trim().toLowerCase();
+      if (unitId) ids.add(unitId);
+    }
+  } catch {
+    // Ignore malformed patch file
+  }
+  return ids;
+}
+
 function addOwnedVehicleToProfile(profile: BlkBlockView, unitName: string): boolean {
   let hangar = profile.blocks.find((b) => b.name === 'hangar');
   if (!hangar) {
@@ -70,8 +104,21 @@ function addOwnedVehicleToProfile(profile: BlkBlockView, unitName: string): bool
 
 export default {
   setup(ctx: ModContextView): void {
+    const unhiddenVehicleIds = loadUnhiddenVehicleIds(ctx.modDir);
     let profiles: PlayerProfilesView | undefined;
     let research: ResearchRulesView | undefined;
+
+    ctx.hooks.onDatasetsLoaded((datasets) => {
+      if (!Array.isArray(datasets.vehicles) || unhiddenVehicleIds.size === 0) return;
+      let shielded = 0;
+      for (const v of datasets.vehicles) {
+        if (unhiddenVehicleIds.has(v.name.toLowerCase())) {
+          v.onlyShownWhenOwned = true;
+          shielded++;
+        }
+      }
+      ctx.logger.info(`shielded ${shielded} unhidden/discontinued vehicles from AI bot pools`);
+    });
 
     ctx.hooks.onCataloguesReady((catalogues) => {
       const p = catalogues.profiles as Partial<PlayerProfilesView> | undefined;
@@ -79,7 +126,7 @@ export default {
         profiles = p as PlayerProfilesView;
       }
       research = catalogues.research as ResearchRulesView | undefined;
-      ctx.logger.info('Show All Vehicles & Right-Click Obtain ready');
+      ctx.logger.info('Show & Obtain All Vehicles ready');
     });
 
     ctx.routes.matching.register('wto_mod.show_all_vehicles.grant', ({ userId, params }) => {

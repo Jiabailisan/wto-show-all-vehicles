@@ -7,7 +7,7 @@
     "zh-CN": "全载具显示与获取",
     "en": "Show & Obtain All Vehicles"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Jiabailisan",
   "description": {
     "zh-CN": "强制在科技树中显示全部隐藏、绝版与平台独占载具，并在载具右键菜单新增「获取此载具」选项一键入库。",
