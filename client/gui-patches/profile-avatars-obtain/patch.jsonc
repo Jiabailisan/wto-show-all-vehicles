@@ -1,0 +1,24 @@
+// Right-click any locked avatar or avatar frame in ChooseImage to obtain it immediately
+{
+  "id": "jiabailisan-show-all-vehicles/profile-avatars-obtain",
+  "title": "Add right-click Obtain menu to Profile -> Avatars & Frames",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/chooseimage.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-fillpage.nut",
+          "replace": "replace-fillpage.nut"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+// Add on_r_click handler to chooseTitle.tpl list
+{
+  "id": "jiabailisan-show-all-vehicles/choosetitle-rclick",
+  "title": "Add on_r_click to ChooseTitle list template",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "gui/profile/choosetitle.tpl",
+      "edits": [
+        {
+          "find": "find-rclick.tpl",
+          "replace": "replace-rclick.tpl"
+        }
+      ]
+    }
+  ]
+}
