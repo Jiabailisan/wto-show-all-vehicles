@@ -1,0 +1,20 @@
+// Show all camouflages as unowned/locked in Profile -> Skins
+{
+  "id": "jiabailisan-show-all-vehicles/skins-profile-show-all",
+  "title": "Show all hidden skins in Profile -> Skins",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/user/skins/skinscache.nut",
+      "edits": [
+        {
+          "find": "find-visible.nut",
+          "replace": "replace-visible.nut"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+// Unhide all skins, titles, avatars (pilots), medals, decals, and attachables as unowned/locked
+{
+  "id": "jiabailisan-show-all-vehicles/unlocks-show-all",
+  "title": "Show all hidden unlocks (skins, titles, avatars, medals, decals, attachables)",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/unlocks/unlocksmodule.nut",
+      "edits": [
+        {
+          "find": "find-visible.nut",
+          "replace": "replace-visible.nut"
+        }
+      ]
+    }
+  ]
+}

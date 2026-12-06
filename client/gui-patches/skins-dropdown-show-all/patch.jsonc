@@ -1,0 +1,20 @@
+// Show all vehicle camouflages as unowned/locked in the customization skin selector
+{
+  "id": "jiabailisan-show-all-vehicles/skins-dropdown-show-all",
+  "title": "Show all hidden skins in vehicle customization dropdown",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/customization/skins.nut",
+      "edits": [
+        {
+          "find": "find-visible.nut",
+          "replace": "replace-visible.nut"
+        }
+      ]
+    }
+  ]
+}

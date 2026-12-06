@@ -1,0 +1,24 @@
+// Unhide all decals, attachables, skins, and ship flags in customization menus as unowned/locked
+{
+  "id": "jiabailisan-show-all-vehicles/decorators-show-all",
+  "title": "Show all hidden decals, attachables, skins, and flags",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/customization/decoratorbasetype.nut",
+      "edits": [
+        {
+          "find": "find-base-visible.nut",
+          "replace": "replace-base-visible.nut"
+        },
+        {
+          "find": "find-flags-visible.nut",
+          "replace": "replace-flags-visible.nut"
+        }
+      ]
+    }
+  ]
+}

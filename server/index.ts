@@ -102,6 +102,50 @@ function addOwnedVehicleToProfile(profile: BlkBlockView, unitName: string): bool
   return true;
 }
 
+function addEarnedUnlockToProfile(profile: BlkBlockView, unlockId: string): boolean {
+  let unlocks = profile.blocks.find((b) => b.name === 'unlocks');
+  if (!unlocks) {
+    unlocks = { name: 'unlocks', params: [], blocks: [] };
+    profile.blocks.push(unlocks);
+  }
+  const existing = unlocks.blocks.find(
+    (b) => b.name === 'unlock' && b.params.some((p) => p.name === 'item' && (p.value as { value?: unknown })?.value === unlockId),
+  );
+  const earnedParams = [
+    { name: 'item', value: { type: 'string', value: unlockId } },
+    { name: 'cachedIndex', value: { type: 'int', value: -1 } },
+    { name: 'expired', value: { type: 'bool', value: false } },
+    { name: 'earned', value: { type: 'bool', value: true } },
+  ];
+  if (existing) {
+    const alreadyEarned = existing.params.some(
+      (p) => p.name === 'earned' && (p.value as { value?: unknown })?.value === true,
+    );
+    existing.params = earnedParams;
+    return !alreadyEarned;
+  }
+  unlocks.blocks.push({ name: 'unlock', params: earnedParams, blocks: [] });
+  return true;
+}
+
+function addResourceToProfile(profile: BlkBlockView, resourceKey: string): boolean {
+  let resources = profile.blocks.find((b) => b.name === 'resourcesInfo');
+  if (!resources) {
+    resources = { name: 'resourcesInfo', params: [], blocks: [] };
+    profile.blocks.push(resources);
+  }
+  let core = resources.blocks.find((b) => b.name === 'core');
+  if (!core) {
+    core = { name: 'core', params: [], blocks: [] };
+    resources.blocks.push(core);
+  }
+  if (core.blocks.some((b) => b.name === resourceKey)) {
+    return false;
+  }
+  core.blocks.push({ name: resourceKey, params: [], blocks: [] });
+  return true;
+}
+
 export default {
   setup(ctx: ModContextView): void {
     const unhiddenVehicleIds = loadUnhiddenVehicleIds(ctx.modDir);
@@ -152,6 +196,32 @@ export default {
 
       ctx.logger.info(`grant vehicle "${canonicalName}" to user=${userId} (newlyAdded=${added})`);
       return { ok: true, unit: canonicalName, newlyAdded: added };
+    });
+
+    ctx.routes.matching.register('wto_mod.show_all_vehicles.grant_unlock', ({ userId, params }) => {
+      if (!profiles) return { ok: false, error: 'PROFILES_NOT_READY' };
+      if (!userId) return { ok: false, error: 'NO_USER' };
+
+      const unlockId = typeof params.id === 'string' ? params.id.trim() : '';
+      const resourceKey = typeof params.resourceKey === 'string' ? params.resourceKey.trim() : '';
+      const kind = typeof params.kind === 'string' ? params.kind.trim().toLowerCase() : '';
+      if (!unlockId && !resourceKey) {
+        return { ok: false, error: 'INVALID_UNLOCK' };
+      }
+
+      const isResourceKind = kind === 'skin' || kind === 'decal' || kind === 'attachable';
+      const effectiveResKey = resourceKey || (isResourceKind ? unlockId : '');
+      let newlyAdded = false;
+
+      profiles.update(userId, (profile) => {
+        if (unlockId && addEarnedUnlockToProfile(profile, unlockId)) newlyAdded = true;
+        if (effectiveResKey && addResourceToProfile(profile, effectiveResKey)) newlyAdded = true;
+      });
+
+      ctx.logger.info(
+        `grant unlock kind="${kind || 'generic'}" id="${unlockId}" res="${effectiveResKey}" to user=${userId} (newlyAdded=${newlyAdded})`,
+      );
+      return { ok: true, id: unlockId, resourceKey: effectiveResKey, kind, newlyAdded };
     });
   },
 };
