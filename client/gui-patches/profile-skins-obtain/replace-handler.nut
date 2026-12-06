@@ -6,6 +6,38 @@
       defer(@() decorator.doPreview())
   }
 
+  function grantProfileSkin(skin) {
+    if (!skin || skin.isUnlocked)
+      return
+    let unlockId = (skin?.unlockId ?? "") != "" ? skin.unlockId : skin.skinId
+    let resKey = skin.skinId
+    let self = this
+    matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
+      function(resp) {
+        if (resp?.ok) {
+          addTask(
+            char_send_action_and_load_profile("cln_upd_entitlements_full"),
+            { showProgressBox = false },
+            function() {
+              broadcastEvent("UnlocksCacheInvalidate")
+              broadcastEvent("ProfileUpdated")
+              if (self?.isValid()) {
+                self.prepareSkins()
+                self.onSkinsCategorySelect(self.selectedCategory)
+              }
+            }
+          )
+        }
+      },
+      { id = unlockId, resourceKey = resKey, kind = "skin" }
+    )
+  }
+
+  function onObtainCurrentSkin(_obj) {
+    let skin = this.getSkinById(this.selectedSkin)
+    this.grantProfileSkin(skin)
+  }
+
   function onSkinRightClick(obj) {
     local targetChild = null
     local targetIdx = -1
@@ -30,44 +62,13 @@
     }
     if (targetIdx >= 0 && this.skinsListObj?.isValid() && this.skinsListObj.getValue() != targetIdx)
       this.skinsListObj.setValue(targetIdx)
-    let skinId = targetChild?.isValid() ? (targetChild?.id ?? "") : ""
+    let skinId = targetChild?.isValid() ? (targetChild?.id ?? "") : this.selectedSkin
     let skin = skinId != "" ? this.getSkinById(skinId) : null
     if (!skin || skin.isUnlocked)
       return
-    let unlockId = (skin?.unlockId ?? "") != "" ? skin.unlockId : skin.skinId
-    let resKey = skin.skinId
     let self = this
-    ActionsList.open(targetChild ?? obj, {
-      handler = null
-      closeOnUnhover = false
-      actions = [{
-        actionName = "wto_obtain_profile_skin"
-        text = loc("wto/showAllVehicles/obtainSkin")
-        show = true
-        disabled = false
-        icon = "#ui/gameuiskin#sh_unlockachievement.svg"
-        action = function() {
-          matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-            function(resp) {
-              if (resp?.ok) {
-                addTask(
-                  char_send_action_and_load_profile("cln_upd_entitlements_full"),
-                  { showProgressBox = false },
-                  function() {
-                    broadcastEvent("UnlocksCacheInvalidate")
-                    broadcastEvent("ProfileUpdated")
-                    if (self?.isValid()) {
-                      self.prepareSkins()
-                      self.onSkinsCategorySelect(self.selectedCategory)
-                    }
-                  }
-                )
-              }
-            },
-            { id = unlockId, resourceKey = resKey, kind = "skin" }
-          )
-        }
-      }]
-      cssParams = { ["min-width"] = "1@mainMenuButtonWidth" }
-    })
+    openRightClickMenu([{
+      text = loc("wto/showAllVehicles/obtainSkin")
+      action = @() self.grantProfileSkin(skin)
+    }], this)
   }

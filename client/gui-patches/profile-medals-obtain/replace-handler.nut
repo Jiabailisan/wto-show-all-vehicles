@@ -31,35 +31,26 @@
     if (targetIdx >= 0 && obj.getValue() != targetIdx)
       obj.setValue(targetIdx)
     let self = this
-    ActionsList.open(targetChild, {
-      handler = null
-      closeOnUnhover = false
-      actions = [{
-        actionName = "wto_obtain_medal"
-        text = loc("wto/showAllVehicles/obtainMedal")
-        show = true
-        disabled = false
-        icon = "#ui/gameuiskin#sh_unlockachievement.svg"
-        action = function() {
-          matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-            function(resp) {
-              if (resp?.ok) {
-                addTask(
-                  char_send_action_and_load_profile("cln_upd_entitlements_full"),
-                  { showProgressBox = false },
-                  function() {
-                    broadcastEvent("UnlocksCacheInvalidate")
-                    broadcastEvent("ProfileUpdated")
-                    if (self?.isValid())
-                      self.updateMedalsList()
-                  }
-                )
-              }
-            },
-            { id = name, kind = "medal" }
-          )
-        }
-      }]
-      cssParams = { ["min-width"] = "1@mainMenuButtonWidth" }
-    })
+    openRightClickMenu([{
+      text = loc("wto/showAllVehicles/obtainMedal")
+      action = function() {
+        matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
+          function(resp) {
+            if (resp?.ok) {
+              addTask(
+                char_send_action_and_load_profile("cln_upd_entitlements_full"),
+                { showProgressBox = false },
+                function() {
+                  broadcastEvent("UnlocksCacheInvalidate")
+                  broadcastEvent("ProfileUpdated")
+                  if (self?.isValid())
+                    self.updateMedalsList()
+                }
+              )
+            }
+          },
+          { id = name, kind = "medal" }
+        )
+      }
+    }], this)
   }

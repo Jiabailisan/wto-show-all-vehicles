@@ -1,0 +1,20 @@
+// Add direct Obtain Camouflage button next to Preview in Profile -> Skins
+{
+  "id": "jiabailisan-show-all-vehicles/profileskins-obtain-btn",
+  "title": "Add Obtain Camouflage button to Profile -> Skins description panel",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "gui/profile/profileskins.tpl",
+      "edits": [
+        {
+          "find": "find-btn.tpl",
+          "replace": "replace-btn.tpl"
+        }
+      ]
+    }
+  ]
+}
