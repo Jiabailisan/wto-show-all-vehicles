@@ -19,7 +19,7 @@
     let resKey = decorator.id
     ActionsList.open(obj, {
       handler = null
-      closeOnUnhover = true
+      closeOnUnhover = false
       actions = [{
         actionName = "wto_obtain_decor"
         text = loc(locKey)

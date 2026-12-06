@@ -1,2 +1,7 @@
+    behavior:t='posNavigator'
+    navigatorShortcuts:t='yes'
+    total-input-transparent:t='yes'
+    showSelect:t='yes'
+    on_select:t='onTitleSelect'
     on_activate:t='onTitleActivate'
     on_click:t='onTitleClick'

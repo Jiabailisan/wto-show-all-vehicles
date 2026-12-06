@@ -1,2 +1,4 @@
-        onClick = "onDecorItemClick"
-        onDblClick = "onDecorItemDoubleClick"
+      }).__update({
+        favoriteBtn = true,
+        isFavorite = curDecorType.isInFavorites(decorator.id)
+      }))

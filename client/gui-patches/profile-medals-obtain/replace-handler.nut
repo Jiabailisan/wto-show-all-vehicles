@@ -8,15 +8,32 @@
   function onMedalRightClick(obj) {
     if (!obj?.isValid())
       return
-    let idx = obj.getValue()
-    let itemObj = idx >= 0 && idx < obj.childrenCount() ? obj.getChild(idx) : null
-    let name = checkObj(itemObj) && itemObj?.id
+    local targetChild = null
+    local targetIdx = -1
+    for (local i = 0; i < obj.childrenCount(); i++) {
+      let ch = obj.getChild(i)
+      if (ch?.isValid() && ch.isHovered()) {
+        targetChild = ch
+        targetIdx = i
+        break
+      }
+    }
+    if (targetChild == null) {
+      let v = obj.getValue()
+      if (v >= 0 && v < obj.childrenCount()) {
+        targetIdx = v
+        targetChild = obj.getChild(v)
+      }
+    }
+    let name = checkObj(targetChild) && targetChild?.id
     if (!name || isUnlockOpened(name))
       return
+    if (targetIdx >= 0 && obj.getValue() != targetIdx)
+      obj.setValue(targetIdx)
     let self = this
-    ActionsList.open(obj, {
+    ActionsList.open(targetChild, {
       handler = null
-      closeOnUnhover = true
+      closeOnUnhover = false
       actions = [{
         actionName = "wto_obtain_medal"
         text = loc("wto/showAllVehicles/obtainMedal")

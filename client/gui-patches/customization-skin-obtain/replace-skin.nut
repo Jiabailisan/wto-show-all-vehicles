@@ -22,7 +22,7 @@
     let self = this
     ActionsList.open(obj, {
       handler = null
-      closeOnUnhover = true
+      closeOnUnhover = false
       actions = [{
         actionName = "wto_obtain_skin"
         text = loc("wto/showAllVehicles/obtainSkin")

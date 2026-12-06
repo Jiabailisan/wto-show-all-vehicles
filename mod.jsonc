@@ -7,7 +7,7 @@
     "zh-CN": "全载具显示与获取",
     "en": "Show & Obtain All Vehicles"
   },
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Jiabailisan",
   "description": {
     "zh-CN": "在科技树与外观/个人资料界面以未拥有状态显示全部隐藏与绝版载具、涂装、贴花、饰品、称号、头像（含头像框）与勋章，支持右键一键获取入库。",

@@ -6,15 +6,39 @@
   }
 
   function onDecalRightClick(obj) {
-    let decor = this.getCurrentDecal()
+    if (!obj?.isValid())
+      return
+    local targetChild = null
+    local targetIdx = -1
+    for (local i = 0; i < obj.childrenCount(); i++) {
+      let ch = obj.getChild(i)
+      if (ch?.isValid() && ch.isHovered()) {
+        targetChild = ch
+        targetIdx = i
+        break
+      }
+    }
+    if (targetChild == null) {
+      let v = obj.getValue()
+      if (v >= 0 && v < obj.childrenCount()) {
+        targetIdx = v
+        targetChild = obj.getChild(v)
+      }
+    }
+    if (targetIdx >= 0 && obj.getValue() != targetIdx)
+      obj.setValue(targetIdx)
+    let decalId = targetChild?.isValid() ? (targetChild?.id ?? "") : this.selectedDecal
+    let decor = decalId != ""
+      ? this.decalsCache.findvalue(@(v) v.decal.id == decalId)?.decal
+      : this.getCurrentDecal()
     if (!decor || decor.isUnlocked())
       return
     let unlockId = (decor?.unlockId ?? "") != "" ? decor.unlockId : decor.id
     let resKey = decor.id
     let self = this
-    ActionsList.open(obj, {
+    ActionsList.open(targetChild ?? obj, {
       handler = null
-      closeOnUnhover = true
+      closeOnUnhover = false
       actions = [{
         actionName = "wto_obtain_profile_decal"
         text = loc("wto/showAllVehicles/obtainDecal")
