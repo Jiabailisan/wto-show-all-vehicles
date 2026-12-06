@@ -1,0 +1,2 @@
+        onClick = "onDecorItemClick"
+        onDblClick = "onDecorItemDoubleClick"

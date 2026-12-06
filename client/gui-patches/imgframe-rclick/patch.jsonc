@@ -1,0 +1,20 @@
+// Enable optional on_r_click attribute on imgFrame.tpl for Profile Decals and Medals right-click menus
+{
+  "id": "jiabailisan-show-all-vehicles/imgframe-rclick",
+  "title": "Add onRClick support to imgFrame.tpl",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "gui/commonparts/imgframe.tpl",
+      "edits": [
+        {
+          "find": "find-rclick.tpl",
+          "replace": "replace-rclick.tpl"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+// Right-click any locked camouflage in Profile -> Skins to obtain it immediately
+{
+  "id": "jiabailisan-show-all-vehicles/profile-skins-obtain",
+  "title": "Add right-click Obtain menu to Profile -> Skins",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/user/skins/skinshandler.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-bind.nut",
+          "replace": "replace-bind.nut"
+        },
+        {
+          "find": "find-handler.nut",
+          "replace": "replace-handler.nut"
+        }
+      ]
+    }
+  ]
+}

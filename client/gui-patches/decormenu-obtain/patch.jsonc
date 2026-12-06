@@ -1,0 +1,28 @@
+// Right-click any locked decal, attachable, or ship flag in Customization to obtain it immediately
+{
+  "id": "jiabailisan-show-all-vehicles/decormenu-obtain",
+  "title": "Add right-click Obtain menu to Customization decals, attachables, and flags",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/customization/decormenuhandler.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-view.nut",
+          "replace": "replace-view.nut"
+        },
+        {
+          "find": "find-handler.nut",
+          "replace": "replace-handler.nut"
+        }
+      ]
+    }
+  ]
+}
