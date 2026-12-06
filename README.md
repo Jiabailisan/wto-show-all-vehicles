@@ -1,16 +1,22 @@
-# WT-Offline 全载具科技树显示与右键获取 / Show All Vehicles & Right-Click Obtain
+# WT-Offline 全载具与全外观显示及右键获取 / Show All Vehicles & Unlocks (Right-Click Obtain)
 
 - Mod ID: `jiabailisan.show-all-vehicles`
-- Version: `1.0.1`
+- Version: `1.1.0`
 - Author: `Jiabailisan`
 - Target: `WT-Offline` (`format: 1`, `api_version: "0.1-experimental"`, `2.61.0.*`)
 
-## 功能特性
-1. **强制显示全部隐藏/绝版载具**：自动移除 `config/shop.blk` 中全部 `showOnlyWhenBought`、`hideFeature`、`reqFeature`、`showByPlatform`、`hideByPlatform` 隐藏标记（自动排除 `__wto_ai` 副本），让鼠式、黑豹 II、虎王 105、绝版活动车及主机独占载具全部显示在科技树中。
-2. **右键一键「获取此载具」**：在科技树/车库右键任意未拥有载具，点击 **「获取此载具」**（`Obtain Vehicle`）即可直接将该载具入库并弹出乘员分配，无需重启游戏。
-3. **不影响原版购买与 AI 阵容纯净**：不修改任何 `gift`、`value`、`costGold` 或 `isClanVehicle` 字段，原版银狮/金鹰/联队/商城购买流程 100% 保持原样；服务端自动将解锁显示的隐藏/绝版载具继续排除在 AI 机器人出战池外，防止 AI 刷出绝版隐藏车。
+## 功能特性 / Features
+1. **隐藏/绝版载具全部显示与右键获取**：移除 `config/shop.blk` 隐藏标记（自动排除 `__wto_ai` 副本），科技树右键未拥有载具点击 **「获取此载具」**（`Obtain Vehicle`）即可入库；服务端自动保持隐藏车不进入 AI 出战池。
+2. **六大外观与成就全部以「未拥有」显示并支持右键获取**：
+   - **皮肤/涂装**：载具外观涂装下拉框 & 个人资料「涂装」页 — 右键 **「获取此涂装」**
+   - **贴花**：载具外观贴花面板 & 个人资料「贴花」页 — 右键 **「获取此贴花」**
+   - **饰品（含舰旗）**：载具外观 3D 饰品面板 — 右键 **「获取此饰品」**
+   - **称号**：个人资料「选择称号」列表 — 右键 **「获取此称号」**
+   - **头像（含头像框）**：个人资料头像/头像框选择页 — 右键 **「获取此头像」**
+   - **勋章**：个人资料「勋章」页 — 右键 **「获取此勋章」**
+3. **非侵入、不污染存档**：仅放行前端可见性，不自动塞入未请求的解锁项；右键获取后即时写入本地存档并刷新，原版购买与成就进度流程 100% 保留。（注：部分在线下载贴花/市场涂装需在启动器导入在线版 `cache/content` 贴花缓存，否则游戏按默认机制显示占位图。）
 
-## 安装方法
+## 安装方法 / Installation
 1. 解压 `wto-show-all-vehicles.zip` 得到 `wto-show-all-vehicles/` 文件夹。
 2. 放入 WT-Offline 启动器模组目录（`mods/wto-show-all-vehicles/mod.jsonc`）。
 3. 在启动器「模组」页刷新并勾选本模组，启动游戏即可。

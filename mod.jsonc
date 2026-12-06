@@ -7,11 +7,11 @@
     "zh-CN": "全载具显示与获取",
     "en": "Show & Obtain All Vehicles"
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "Jiabailisan",
   "description": {
-    "zh-CN": "强制在科技树中显示全部隐藏、绝版与平台独占载具，并在载具右键菜单新增「获取此载具」选项一键入库。",
-    "en": "Forces all hidden, discontinued, and platform-exclusive vehicles to appear in the tech tree, and adds a right-click 'Obtain Vehicle' action to unlock them immediately."
+    "zh-CN": "在科技树与外观/个人资料界面以未拥有状态显示全部隐藏与绝版载具、涂装、贴花、饰品、称号、头像（含头像框）与勋章，支持右键一键获取入库。",
+    "en": "Shows all hidden and discontinued vehicles, camouflages, decals, decorations, titles, profile icons (and frames), and medals as unowned, with right-click immediate Obtain."
   },
   "api_version": "0.1-experimental",
   "game_versions": ["2.61.0.*"]
