@@ -70,7 +70,14 @@ interface ModContextView {
 }
 
 function loadUnhiddenVehicleIds(modDir: string): Set<string> {
-  const ids = new Set<string>();
+  const ids = new Set<string>([
+    'po_2op_event',
+    'ussr_t_72b3_2017_race',
+    'germ_sturmmorser_sturmtiger_event',
+    'md_460_usa',
+    'us_amx_13_75',
+    'us_amx_13_90',
+  ]);
   const patchPath = join(modDir, 'client', 'packs', 'char.vromfs.bin', 'config', 'shop.blk.patch.jsonc');
   if (!existsSync(patchPath)) return ids;
   try {

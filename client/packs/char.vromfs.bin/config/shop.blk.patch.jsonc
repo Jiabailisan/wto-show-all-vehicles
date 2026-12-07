@@ -4945,6 +4945,174 @@
         "mig_21_2000_iaf"
       ],
       "name": "reqFeature"
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[3]"
+      ],
+      "name": "po_2op_event",
+      "after": "po-2",
+      "block": {
+        "params": [
+          {
+            "name": "rank",
+            "value": {
+              "type": "int",
+              "value": 1
+            }
+          },
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]"
+      ],
+      "name": "ussr_t_72b3_2017_race",
+      "after": "ussr_t_80um2",
+      "block": {
+        "params": [
+          {
+            "name": "rank",
+            "value": {
+              "type": "int",
+              "value": 7
+            }
+          },
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_germany",
+        "army",
+        "range[5]"
+      ],
+      "name": "germ_sturmmorser_sturmtiger_event",
+      "after": "germ_sturmmorser_sturmtiger",
+      "block": {
+        "params": [
+          {
+            "name": "rank",
+            "value": {
+              "type": "int",
+              "value": 4
+            }
+          },
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]"
+      ],
+      "name": "md_460_usa",
+      "after": "f-86f-35",
+      "block": {
+        "params": [
+          {
+            "name": "rank",
+            "value": {
+              "type": "int",
+              "value": 6
+            }
+          },
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]"
+      ],
+      "name": "us_amx_13_75",
+      "after": "us_t29",
+      "block": {
+        "params": [
+          {
+            "name": "rank",
+            "value": {
+              "type": "int",
+              "value": 4
+            }
+          },
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]"
+      ],
+      "name": "us_amx_13_90",
+      "after": "us_t114",
+      "block": {
+        "params": [
+          {
+            "name": "rank",
+            "value": {
+              "type": "int",
+              "value": 5
+            }
+          },
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ]
+      }
     }
   ]
 }
