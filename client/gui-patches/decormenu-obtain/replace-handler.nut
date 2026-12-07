@@ -8,15 +8,17 @@
 
   function onDecorItemRightClick(obj) {
     let decorator = this.getDecoratorByObj(obj, this.curDecorType)
-    if (!decorator || decorator.isUnlocked())
+    if (!decorator || decorator.id == "" || decorator.isUnlocked())
       return
 
     let resType = this.curDecorType?.resourceType ?? "decal"
     let kind = resType == "attachable" ? "attachable" : (resType == "ship_flag" ? "flag" : "decal")
     let locKey = kind == "attachable" ? "wto/showAllVehicles/obtainAttachable"
       : (kind == "decal" ? "wto/showAllVehicles/obtainDecal" : "wto/showAllVehicles/obtainItem")
-    let unlockId = (decorator?.unlockId ?? "") != "" ? decorator.unlockId : decorator.id
     let resKey = decorator.id
+    let unlockId = kind == "flag"
+      ? ((decorator?.unlockId ?? "") != "" ? decorator.unlockId : resKey)
+      : resKey
     openRightClickMenu([{
       text = loc(locKey)
       action = function() {
@@ -27,8 +29,8 @@
                 char_send_action_and_load_profile("cln_upd_entitlements_full"),
                 { showProgressBox = false },
                 function() {
-                  broadcastEvent("UnlocksCacheInvalidate")
                   broadcastEvent("ProfileUpdated")
+                  broadcastEvent("UnlocksCacheInvalidate")
                 }
               )
             }

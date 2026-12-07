@@ -1,7 +1,7 @@
-// Right-click any locked decal in Profile -> Decals to obtain it immediately
+// Right-click or click Obtain on any locked decal in Profile -> Decals to obtain it immediately
 {
   "id": "jiabailisan-show-all-vehicles/profile-decals-obtain",
-  "title": "Add right-click Obtain menu to Profile -> Decals",
+  "title": "Add Obtain button and right-click Obtain menu to Profile -> Decals",
   "features": [
     "Show All Vehicles & Right-Click Obtain"
   ],
@@ -17,6 +17,10 @@
         {
           "find": "find-bind.nut",
           "replace": "replace-bind.nut"
+        },
+        {
+          "find": "find-buttons.nut",
+          "replace": "replace-buttons.nut"
         },
         {
           "find": "find-handler.nut",

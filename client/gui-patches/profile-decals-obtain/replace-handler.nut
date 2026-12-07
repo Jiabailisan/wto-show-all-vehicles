@@ -5,6 +5,37 @@
     askPurchaseDecorator(decor, null)
   }
 
+  function grantDecal(decor) {
+    if (!decor || decor.isUnlocked())
+      return
+    let resKey = decor.id
+    let self = this
+    matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
+      function(resp) {
+        if (resp?.ok) {
+          addTask(
+            char_send_action_and_load_profile("cln_upd_entitlements_full"),
+            { showProgressBox = false },
+            function() {
+              broadcastEvent("ProfileUpdated")
+              if (self?.isValid()) {
+                self.decalsCache = null
+                self.prepareDecals()
+                self.updateTotalReceived()
+                self.onDecalsCategorySelect(self.selectedCategory)
+              }
+            }
+          )
+        }
+      },
+      { id = resKey, resourceKey = resKey, kind = "decal" }
+    )
+  }
+
+  function onObtainCurrentDecal(_obj) {
+    this.grantDecal(this.getCurrentDecal())
+  }
+
   function onDecalRightClick(obj) {
     if (!obj?.isValid())
       return
@@ -33,29 +64,9 @@
       : this.getCurrentDecal()
     if (!decor || decor.isUnlocked())
       return
-    let unlockId = (decor?.unlockId ?? "") != "" ? decor.unlockId : decor.id
-    let resKey = decor.id
     let self = this
     openRightClickMenu([{
       text = loc("wto/showAllVehicles/obtainDecal")
-      action = function() {
-        matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-          function(resp) {
-            if (resp?.ok) {
-              addTask(
-                char_send_action_and_load_profile("cln_upd_entitlements_full"),
-                { showProgressBox = false },
-                function() {
-                  broadcastEvent("UnlocksCacheInvalidate")
-                  broadcastEvent("ProfileUpdated")
-                  if (self?.isValid())
-                    self.onDecalsCategorySelect(self.selectedCategory)
-                }
-              )
-            }
-          },
-          { id = unlockId, resourceKey = resKey, kind = "decal" }
-        )
-      }
+      action = @() self.grantDecal(decor)
     }], this)
   }

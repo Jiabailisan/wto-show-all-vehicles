@@ -3,12 +3,19 @@
  *
  * - Client pack `config/shop.blk.patch.jsonc` removes visibility-hiding flags
  *   (`showOnlyWhenBought`, `hideFeature`, `reqFeature`, `showByPlatform`, `hideByPlatform`)
- *   without touching any price, gift, event, or squadron flags (normal buy flows stay 100% intact).
+ *   and adds the 6 remaining playable non-shop vehicles without touching any price, gift,
+ *   event, or squadron flags (normal buy flows stay 100% intact).
  * - In `onDatasetsLoaded`, restores `onlyShownWhenOwned = true` in server memory for every
- *   vehicle unhidden by `shop.blk.patch.jsonc`, so hidden/discontinued vehicles NEVER enter
- *   AI bot pools (`battle-ranks.ts`) while remaining visible & obtainable in the client tech tree.
+ *   vehicle unhidden or added by `shop.blk.patch.jsonc`, so hidden/discontinued vehicles NEVER
+ *   enter AI bot pools (`battle-ranks.ts`) while remaining visible & obtainable in the client.
  * - Registers matching RPC `wto_mod.show_all_vehicles.grant` to add any non-`__wto_ai` vehicle
  *   directly into the player's `hangar` block in their profile and persist immediately.
+ * - Registers matching RPC `wto_mod.show_all_vehicles.grant_unlock` to grant cosmetics using the
+ *   exact profile blocks checked by the game client & WT-Offline:
+ *     - `skin`, `decal`, `attachable` -> `resourcesInfo/core/<key>` (matches `decor-purchase.ts`,
+ *       avoiding bogus unlock entries or accidentally over-granting shared unlocks).
+ *     - `title`, `pilot`, `frame`, `medal`, `flag`, `background` -> `unlocks/unlock` (`earned:b=yes`,
+ *       matches `unlock-purchase.ts` & `player-card-rules.ts`).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -69,7 +76,59 @@ interface ModContextView {
   };
 }
 
-function loadUnhiddenVehicleIds(modDir: string): Set<string> {
+const FORBIDDEN_IDS = new Set(['__proto__', 'constructor', 'prototype']);
+const RESOURCE_ONLY_KINDS = new Set(['skin', 'decal', 'attachable']);
+
+function isValidIdentifier(value: string, maxLen = 256): boolean {
+  if (!value || value.length > maxLen) return false;
+  if (FORBIDDEN_IDS.has(value)) return false;
+  return /^[^\x00-\x1f\x7f]+$/.test(value);
+}
+
+function stripJsoncComments(input: string): string {
+  let out = '';
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < input.length; i += 1) {
+    const ch = input[i]!;
+    const next = input[i + 1];
+    if (inString) {
+      out += ch;
+      if (escaped) {
+        escaped = false;
+      } else if (ch === '\\') {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      out += ch;
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      i += 2;
+      while (i < input.length && input[i] !== '\n') i += 1;
+      if (i < input.length) out += '\n';
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < input.length && !(input[i] === '*' && input[i + 1] === '/')) {
+        if (input[i] === '\n') out += '\n';
+        i += 1;
+      }
+      i += 1;
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
+function loadUnhiddenVehicleIds(modDir: string, logger: ModContextView['logger']): Set<string> {
   const ids = new Set<string>([
     'po_2op_event',
     'ussr_t_72b3_2017_race',
@@ -81,17 +140,21 @@ function loadUnhiddenVehicleIds(modDir: string): Set<string> {
   const patchPath = join(modDir, 'client', 'packs', 'char.vromfs.bin', 'config', 'shop.blk.patch.jsonc');
   if (!existsSync(patchPath)) return ids;
   try {
-    const parsed = JSON.parse(readFileSync(patchPath, 'utf8')) as {
+    const parsed = JSON.parse(stripJsoncComments(readFileSync(patchPath, 'utf8'))) as {
       ops?: Array<{ op?: string; path?: string[]; name?: string }>;
     };
     for (const op of parsed.ops ?? []) {
-      if (op.op !== 'removeParam' || !Array.isArray(op.path) || op.path.length === 0) continue;
-      const last = op.path[op.path.length - 1] ?? '';
-      const unitId = last.replace(/\[\d+\]$/, '').trim().toLowerCase();
-      if (unitId) ids.add(unitId);
+      if (op.op === 'removeParam' && Array.isArray(op.path) && op.path.length > 0) {
+        const last = op.path[op.path.length - 1] ?? '';
+        const unitId = last.replace(/\[\d+\]$/, '').trim().toLowerCase();
+        if (unitId) ids.add(unitId);
+      } else if (op.op === 'addBlock' && typeof op.name === 'string') {
+        const unitId = op.name.trim().toLowerCase();
+        if (unitId) ids.add(unitId);
+      }
     }
-  } catch {
-    // Ignore malformed patch file
+  } catch (err) {
+    logger.warn(`failed to parse shop.blk.patch.jsonc for AI pool shielding: ${String(err)}`);
   }
   return ids;
 }
@@ -155,7 +218,7 @@ function addResourceToProfile(profile: BlkBlockView, resourceKey: string): boole
 
 export default {
   setup(ctx: ModContextView): void {
-    const unhiddenVehicleIds = loadUnhiddenVehicleIds(ctx.modDir);
+    const unhiddenVehicleIds = loadUnhiddenVehicleIds(ctx.modDir, ctx.logger);
     let profiles: PlayerProfilesView | undefined;
     let research: ResearchRulesView | undefined;
 
@@ -185,7 +248,7 @@ export default {
       if (!userId) return { ok: false, error: 'NO_USER' };
 
       const rawUnit = typeof params.unit === 'string' ? params.unit.trim() : '';
-      if (!rawUnit || rawUnit.toLowerCase().endsWith('__wto_ai')) {
+      if (!isValidIdentifier(rawUnit, 128) || /\s/.test(rawUnit) || rawUnit.toLowerCase().endsWith('__wto_ai')) {
         return { ok: false, error: 'INVALID_UNIT' };
       }
 
@@ -209,20 +272,31 @@ export default {
       if (!profiles) return { ok: false, error: 'PROFILES_NOT_READY' };
       if (!userId) return { ok: false, error: 'NO_USER' };
 
-      const unlockId = typeof params.id === 'string' ? params.id.trim() : '';
-      const resourceKey = typeof params.resourceKey === 'string' ? params.resourceKey.trim() : '';
+      const rawUnlockId = typeof params.id === 'string' ? params.id.trim() : '';
+      const rawResourceKey = typeof params.resourceKey === 'string' ? params.resourceKey.trim() : '';
       const kind = typeof params.kind === 'string' ? params.kind.trim().toLowerCase() : '';
+
+      const unlockId = isValidIdentifier(rawUnlockId) ? rawUnlockId : '';
+      const resourceKey = isValidIdentifier(rawResourceKey) ? rawResourceKey : '';
       if (!unlockId && !resourceKey) {
         return { ok: false, error: 'INVALID_UNLOCK' };
       }
 
-      const isResourceKind = kind === 'skin' || kind === 'decal' || kind === 'attachable';
-      const effectiveResKey = resourceKey || (isResourceKind ? unlockId : '');
+      const isResourceOnly = RESOURCE_ONLY_KINDS.has(kind);
+      const isFlag = kind === 'flag' || kind === 'ship_flag';
+      const effectiveResKey = isResourceOnly ? (resourceKey || unlockId) : '';
       let newlyAdded = false;
 
       profiles.update(userId, (profile) => {
-        if (unlockId && addEarnedUnlockToProfile(profile, unlockId)) newlyAdded = true;
-        if (effectiveResKey && addResourceToProfile(profile, effectiveResKey)) newlyAdded = true;
+        if (isResourceOnly) {
+          if (effectiveResKey && addResourceToProfile(profile, effectiveResKey)) newlyAdded = true;
+        } else if (isFlag) {
+          if (unlockId && addEarnedUnlockToProfile(profile, unlockId)) newlyAdded = true;
+          if (resourceKey && resourceKey !== unlockId && addEarnedUnlockToProfile(profile, resourceKey)) newlyAdded = true;
+        } else {
+          const targetUnlock = unlockId || resourceKey;
+          if (targetUnlock && addEarnedUnlockToProfile(profile, targetUnlock)) newlyAdded = true;
+        }
       });
 
       ctx.logger.info(

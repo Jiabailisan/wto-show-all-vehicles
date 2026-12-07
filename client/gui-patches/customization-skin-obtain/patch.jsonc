@@ -1,7 +1,7 @@
-// Right-click the Customization camouflage selector when a locked skin is selected to obtain it
+// Add Obtain Camouflage buttons and right-click Obtain menu to Customization camouflage selector
 {
   "id": "jiabailisan-show-all-vehicles/customization-skin-obtain",
-  "title": "Add right-click Obtain menu to Customization skin dropdown",
+  "title": "Add Obtain buttons and right-click Obtain menu to Customization skins",
   "features": [
     "Show All Vehicles & Right-Click Obtain"
   ],
@@ -17,6 +17,10 @@
         {
           "find": "find-skin.nut",
           "replace": "replace-skin.nut"
+        },
+        {
+          "find": "find-buttons.nut",
+          "replace": "replace-buttons.nut"
         }
       ]
     }

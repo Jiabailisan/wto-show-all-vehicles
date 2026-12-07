@@ -1,0 +1,20 @@
+// Add direct Obtain Medal button in Profile -> Medals description panel
+{
+  "id": "jiabailisan-show-all-vehicles/profilemedal-obtain-btn",
+  "title": "Add Obtain Medal button to Profile -> Medals description panel",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.61.0.58",
+      "file": "gui/profile/profilemedal.tpl",
+      "edits": [
+        {
+          "find": "find-btn.tpl",
+          "replace": "replace-btn.tpl"
+        }
+      ]
+    }
+  ]
+}

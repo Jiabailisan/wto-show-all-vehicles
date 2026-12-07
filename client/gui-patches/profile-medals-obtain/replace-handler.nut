@@ -5,8 +5,43 @@
     this.isPageFilling = false
   }
 
+  function grantMedal(name) {
+    if (!this.isOwnStats || !name || this.isMedalUnlocked(name))
+      return
+    matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
+      function(resp) {
+        if (resp?.ok) {
+          addTask(
+            char_send_action_and_load_profile("cln_upd_entitlements_full"),
+            { showProgressBox = false },
+            function() {
+              broadcastEvent("ProfileUpdated")
+              broadcastEvent("UnlocksCacheInvalidate")
+            }
+          )
+        }
+      },
+      { id = name, kind = "medal" }
+    )
+  }
+
+  function onObtainCurrentMedal(_obj) {
+    if (!this.isOwnStats)
+      return
+    let medalsObj = this.scene.findObject("medals_zone")
+    local name = null
+    if (checkObj(medalsObj)) {
+      let idx = medalsObj.getValue()
+      let itemObj = idx >= 0 && idx < medalsObj.childrenCount() ? medalsObj.getChild(idx) : null
+      name = checkObj(itemObj) && itemObj?.id
+    }
+    if (!name && this.selectedMedal?.country)
+      name = this.selectedMedal?[this.selectedMedal.country]
+    this.grantMedal(name)
+  }
+
   function onMedalRightClick(obj) {
-    if (!obj?.isValid())
+    if (!this.isOwnStats || !obj?.isValid())
       return
     local targetChild = null
     local targetIdx = -1
@@ -26,31 +61,13 @@
       }
     }
     let name = checkObj(targetChild) && targetChild?.id
-    if (!name || isUnlockOpened(name))
+    if (!name || this.isMedalUnlocked(name))
       return
     if (targetIdx >= 0 && obj.getValue() != targetIdx)
       obj.setValue(targetIdx)
     let self = this
     openRightClickMenu([{
       text = loc("wto/showAllVehicles/obtainMedal")
-      action = function() {
-        matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-          function(resp) {
-            if (resp?.ok) {
-              addTask(
-                char_send_action_and_load_profile("cln_upd_entitlements_full"),
-                { showProgressBox = false },
-                function() {
-                  broadcastEvent("UnlocksCacheInvalidate")
-                  broadcastEvent("ProfileUpdated")
-                  if (self?.isValid())
-                    self.updateMedalsList()
-                }
-              )
-            }
-          },
-          { id = name, kind = "medal" }
-        )
-      }
+      action = @() self.grantMedal(name)
     }], this)
   }

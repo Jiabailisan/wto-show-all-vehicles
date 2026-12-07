@@ -1,7 +1,7 @@
-// Add on_r_click handler to chooseTitle.tpl list and stop rootUnderPopupMenu from closing modal on right-click
+// Add on_r_click handler and direct Obtain Title button to chooseTitle.tpl, and stop rootUnderPopupMenu from closing modal on right-click
 {
   "id": "jiabailisan-show-all-vehicles/choosetitle-rclick",
-  "title": "Add on_r_click to ChooseTitle list and disable right-click close",
+  "title": "Add on_r_click and Obtain button to ChooseTitle and disable right-click close",
   "features": [
     "Show All Vehicles & Right-Click Obtain"
   ],
@@ -17,6 +17,10 @@
         {
           "find": "find-rclick.tpl",
           "replace": "replace-rclick.tpl"
+        },
+        {
+          "find": "find-btn.tpl",
+          "replace": "replace-btn.tpl"
         }
       ]
     }

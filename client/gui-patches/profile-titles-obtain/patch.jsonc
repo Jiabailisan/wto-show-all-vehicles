@@ -1,7 +1,7 @@
-// Right-click any locked title in Choose Title modal to obtain it immediately
+// Right-click or click Obtain on any locked title in Choose Title modal to obtain it immediately
 {
   "id": "jiabailisan-show-all-vehicles/profile-titles-obtain",
-  "title": "Add right-click Obtain menu to Profile -> Titles",
+  "title": "Add Obtain action and right-click menu to Profile -> Titles",
   "features": [
     "Show All Vehicles & Right-Click Obtain"
   ],
@@ -13,6 +13,10 @@
         {
           "find": "find-imports.nut",
           "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-buttons.nut",
+          "replace": "replace-buttons.nut"
         },
         {
           "find": "find-handler.nut",

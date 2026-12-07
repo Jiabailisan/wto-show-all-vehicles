@@ -9,7 +9,6 @@
   function grantProfileSkin(skin) {
     if (!skin || skin.isUnlocked)
       return
-    let unlockId = (skin?.unlockId ?? "") != "" ? skin.unlockId : skin.skinId
     let resKey = skin.skinId
     let self = this
     matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
@@ -19,17 +18,19 @@
             char_send_action_and_load_profile("cln_upd_entitlements_full"),
             { showProgressBox = false },
             function() {
-              broadcastEvent("UnlocksCacheInvalidate")
               broadcastEvent("ProfileUpdated")
+              broadcastEvent("UnlocksCacheInvalidate")
               if (self?.isValid()) {
+                self.skinsCache = null
                 self.prepareSkins()
+                self.updateTotalReceived()
                 self.onSkinsCategorySelect(self.selectedCategory)
               }
             }
           )
         }
       },
-      { id = unlockId, resourceKey = resKey, kind = "skin" }
+      { id = resKey, resourceKey = resKey, kind = "skin" }
     )
   }
 

@@ -1,7 +1,7 @@
-// Show all camouflages as unowned/locked in Profile -> Skins
+// Show all camouflages as unowned/locked in Profile -> Skins and invalidate cache on profile/unlock updates
 {
   "id": "jiabailisan-show-all-vehicles/skins-profile-show-all",
-  "title": "Show all hidden skins in Profile -> Skins",
+  "title": "Show all hidden skins in Profile -> Skins and refresh cache on unlock",
   "features": [
     "Show All Vehicles & Right-Click Obtain"
   ],
@@ -13,6 +13,10 @@
         {
           "find": "find-visible.nut",
           "replace": "replace-visible.nut"
+        },
+        {
+          "find": "find-listeners.nut",
+          "replace": "replace-listeners.nut"
         }
       ]
     }

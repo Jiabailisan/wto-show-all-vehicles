@@ -1,7 +1,7 @@
-// Right-click any locked medal in Profile -> Medals to obtain it immediately
+// Right-click or click Obtain on any locked medal in Profile -> Medals, and show hideUntilUnlocked medals
 {
   "id": "jiabailisan-show-all-vehicles/profile-medals-obtain",
-  "title": "Add right-click Obtain menu to Profile -> Medals",
+  "title": "Add Obtain action, right-click menu, and unhide hideUntilUnlocked medals in Profile -> Medals",
   "features": [
     "Show All Vehicles & Right-Click Obtain"
   ],
@@ -15,12 +15,20 @@
           "replace": "replace-imports.nut"
         },
         {
+          "find": "find-hide.nut",
+          "replace": "replace-hide.nut"
+        },
+        {
           "find": "find-bind.nut",
           "replace": "replace-bind.nut"
         },
         {
           "find": "find-handler.nut",
           "replace": "replace-handler.nut"
+        },
+        {
+          "find": "find-view.nut",
+          "replace": "replace-view.nut"
         }
       ]
     }

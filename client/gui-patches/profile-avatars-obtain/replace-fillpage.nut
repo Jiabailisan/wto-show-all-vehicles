@@ -5,6 +5,35 @@
     this.isPageFill = false
   }
 
+  function grantImageItem(listId, item) {
+    if (!item || item?.enabled)
+      return
+    let isPilot = listId == "pilotIcon"
+    let unlockId = item?.unlockId ?? ""
+    if (unlockId == "")
+      return
+    matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
+      function(resp) {
+        if (resp?.ok) {
+          addTask(
+            char_send_action_and_load_profile("cln_upd_entitlements_full"),
+            { showProgressBox = false },
+            function() {
+              broadcastEvent("ProfileUpdated")
+              broadcastEvent("UnlocksCacheInvalidate")
+            }
+          )
+        }
+      },
+      { id = unlockId, kind = isPilot ? "pilot" : "frame" }
+    )
+  }
+
+  function onObtainCurrentImage(_obj) {
+    let option = this.getListItems()?[this.getSelIconIdx()]
+    this.grantImageItem(this.currentListId, option)
+  }
+
   function onImageRightClick(obj) {
     if (!obj?.isValid())
       return
@@ -38,38 +67,12 @@
     if (!item || item?.enabled)
       return
     let isPilot = listId == "pilotIcon"
-    let unlockId = isPilot ? (item?.unlockId ?? "") : (item?.id ?? "")
+    let unlockId = item?.unlockId ?? ""
     if (unlockId == "")
       return
     let self = this
     openRightClickMenu([{
       text = loc(isPilot ? "wto/showAllVehicles/obtainAvatar" : "wto/showAllVehicles/obtainItem")
-      action = function() {
-        matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-          function(resp) {
-            if (resp?.ok) {
-              addTask(
-                char_send_action_and_load_profile("cln_upd_entitlements_full"),
-                { showProgressBox = false },
-                function() {
-                  broadcastEvent("UnlocksCacheInvalidate")
-                  broadcastEvent("ProfileUpdated")
-                  if (self?.isValid()) {
-                    let savedListId = listId
-                    let savedPage = self.getCurrentPage(savedListId)
-                    self.currentListValues[savedListId].listData = savedListId == "pilotIcon"
-                      ? getProfileAvatars()
-                      : getProfileAvatarFrames()
-                    self.setCurrentPage(savedPage, savedListId)
-                    self.fillPage(savedListId)
-                    self.updateButtons()
-                  }
-                }
-              )
-            }
-          },
-          { id = unlockId, kind = isPilot ? "pilot" : "frame" }
-        )
-      }
+      action = @() self.grantImageItem(listId, item)
     }], this)
   }
