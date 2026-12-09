@@ -29,7 +29,9 @@
 
 本项目以 **AGPL-3.0**（GNU Affero General Public License v3.0）发布，完整条款见 [LICENSE](LICENSE)。
 分发修改版本或通过网络提供服务时，请同样以 AGPL-3.0 开源对应源码。
+本项目未内置第三方代码：服务端仅使用 Node 内置模块（`node:fs`、`node:path`）。
 
 This project is released under the **AGPL-3.0**; see [LICENSE](LICENSE) for the full text.
 If you distribute a modified version or offer it as a network service, you must release the
-corresponding source under the same license.
+corresponding source under the same license. The mod bundles no third-party code: its server
+script only uses Node built-ins (`node:fs`, `node:path`).
