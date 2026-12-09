@@ -4,6 +4,8 @@
 - Version: `1.2.0`
 - Author: `Jiabailisan`
 - Target: `WT-Offline` (`format: 1`, `api_version: "0.1-experimental"`, `2.61.0.*`)
+- License: [AGPL-3.0](LICENSE)
+- 源码与下载: <https://github.com/Jiabailisan/wto-show-all-vehicles>
 
 ## 功能特性 / Features
 1. **隐藏/绝版载具全部显示与右键获取**：移除 `config/shop.blk` 隐藏标记并补齐 6 台未入树可玩载具（自动排除 `__wto_ai` 副本），科技树右键未拥有载具点击 **「获取此载具」**（`Obtain Vehicle`）即可入库；服务端自动保持隐藏/活动车不进入 AI 出战池。
@@ -20,3 +22,14 @@
 1. 解压 `wto-show-all-vehicles.zip` 得到 `wto-show-all-vehicles/` 文件夹。
 2. 放入 WT-Offline 启动器模组目录（`mods/wto-show-all-vehicles/mod.jsonc`）。
 3. 在启动器「模组」页刷新并勾选本模组，启动游戏即可。
+
+---
+
+## 许可 / License
+
+本项目以 **AGPL-3.0**（GNU Affero General Public License v3.0）发布，完整条款见 [LICENSE](LICENSE)。
+分发修改版本或通过网络提供服务时，请同样以 AGPL-3.0 开源对应源码。
+
+This project is released under the **AGPL-3.0**; see [LICENSE](LICENSE) for the full text.
+If you distribute a modified version or offer it as a network service, you must release the
+corresponding source under the same license.
