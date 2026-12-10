@@ -1,7 +1,7 @@
 # WT-Offline 全载具与全外观显示及右键获取 / Show All Vehicles & Unlocks (Right-Click Obtain)
 
 - Mod ID: `jiabailisan.show-all-vehicles`
-- Version: `1.2.0`
+- Version: `1.2.1`
 - Author: `Jiabailisan`
 - Target: `WT-Offline` (`format: 1`, `api_version: "0.1-experimental"`, `2.61.0.*`)
 - License: [AGPL-3.0](LICENSE)
