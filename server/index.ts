@@ -129,14 +129,9 @@ function stripJsoncComments(input: string): string {
 }
 
 function loadUnhiddenVehicleIds(modDir: string, logger: ModContextView['logger']): Set<string> {
-  const ids = new Set<string>([
-    'po_2op_event',
-    'ussr_t_72b3_2017_race',
-    'germ_sturmmorser_sturmtiger_event',
-    'md_460_usa',
-    'us_amx_13_75',
-    'us_amx_13_90',
-  ]);
+  // Every unit the patch touches comes from the patch itself, so a missing patch file leaves
+  // nothing to shield (those units are not in the tech tree either).
+  const ids = new Set<string>();
   const patchPath = join(modDir, 'client', 'packs', 'char.vromfs.bin', 'config', 'shop.blk.patch.jsonc');
   if (!existsSync(patchPath)) return ids;
   try {
@@ -159,12 +154,18 @@ function loadUnhiddenVehicleIds(modDir: string, logger: ModContextView['logger']
   return ids;
 }
 
-function addOwnedVehicleToProfile(profile: BlkBlockView, unitName: string): boolean {
-  let hangar = profile.blocks.find((b) => b.name === 'hangar');
-  if (!hangar) {
-    hangar = { name: 'hangar', params: [], blocks: [] };
-    profile.blocks.push(hangar);
+/** The profile's block with that name, created and appended when the profile has none yet. */
+function ensureProfileBlock(profile: BlkBlockView, name: string): BlkBlockView {
+  let block = profile.blocks.find((b) => b.name === name);
+  if (!block) {
+    block = { name, params: [], blocks: [] };
+    profile.blocks.push(block);
   }
+  return block;
+}
+
+function addOwnedVehicleToProfile(profile: BlkBlockView, unitName: string): boolean {
+  const hangar = ensureProfileBlock(profile, 'hangar');
   if (hangar.blocks.some((b) => b.name === unitName)) {
     return false;
   }
@@ -173,11 +174,7 @@ function addOwnedVehicleToProfile(profile: BlkBlockView, unitName: string): bool
 }
 
 function addEarnedUnlockToProfile(profile: BlkBlockView, unlockId: string): boolean {
-  let unlocks = profile.blocks.find((b) => b.name === 'unlocks');
-  if (!unlocks) {
-    unlocks = { name: 'unlocks', params: [], blocks: [] };
-    profile.blocks.push(unlocks);
-  }
+  const unlocks = ensureProfileBlock(profile, 'unlocks');
   const existing = unlocks.blocks.find(
     (b) => b.name === 'unlock' && b.params.some((p) => p.name === 'item' && (p.value as { value?: unknown })?.value === unlockId),
   );
@@ -199,16 +196,7 @@ function addEarnedUnlockToProfile(profile: BlkBlockView, unlockId: string): bool
 }
 
 function addResourceToProfile(profile: BlkBlockView, resourceKey: string): boolean {
-  let resources = profile.blocks.find((b) => b.name === 'resourcesInfo');
-  if (!resources) {
-    resources = { name: 'resourcesInfo', params: [], blocks: [] };
-    profile.blocks.push(resources);
-  }
-  let core = resources.blocks.find((b) => b.name === 'core');
-  if (!core) {
-    core = { name: 'core', params: [], blocks: [] };
-    resources.blocks.push(core);
-  }
+  const core = ensureProfileBlock(ensureProfileBlock(profile, 'resourcesInfo'), 'core');
   if (core.blocks.some((b) => b.name === resourceKey)) {
     return false;
   }
