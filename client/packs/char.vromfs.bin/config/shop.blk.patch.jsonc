@@ -5113,6 +5113,16 @@
           }
         ]
       }
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "boats",
+        "range[4]",
+        "us_pce_842_class"
+      ],
+      "name": "hideFeature"
     }
   ]
 }
