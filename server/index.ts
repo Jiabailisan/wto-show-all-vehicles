@@ -219,19 +219,26 @@ function addResourceToProfile(profile: BlkBlockView, resourceKey: string): boole
 export default {
   setup(ctx: ModContextView): void {
     const unhiddenVehicleIds = loadUnhiddenVehicleIds(ctx.modDir, ctx.logger);
+    /** Every unit name the server's catalogue has, lower-cased to the name it is spelled with. */
+    const knownVehicles = new Map<string, string>();
     let profiles: PlayerProfilesView | undefined;
     let research: ResearchRulesView | undefined;
 
     ctx.hooks.onDatasetsLoaded((datasets) => {
-      if (!Array.isArray(datasets.vehicles) || unhiddenVehicleIds.size === 0) return;
+      if (!Array.isArray(datasets.vehicles)) return;
       let shielded = 0;
       for (const v of datasets.vehicles) {
-        if (unhiddenVehicleIds.has(v.name.toLowerCase())) {
-          v.onlyShownWhenOwned = true;
-          shielded++;
-        }
+        const name = typeof v?.name === 'string' ? v.name : '';
+        if (!name) continue;
+        const id = name.toLowerCase();
+        knownVehicles.set(id, name);
+        if (!unhiddenVehicleIds.has(id)) continue;
+        v.onlyShownWhenOwned = true;
+        shielded++;
       }
-      ctx.logger.info(`shielded ${shielded} unhidden/discontinued vehicles from AI bot pools`);
+      if (unhiddenVehicleIds.size > 0) {
+        ctx.logger.info(`shielded ${shielded} unhidden/discontinued vehicles from AI bot pools`);
+      }
     });
 
     ctx.hooks.onCataloguesReady((catalogues) => {
@@ -253,7 +260,11 @@ export default {
       }
 
       const techVehicle = research?.techTree?.vehicle(rawUnit);
-      const canonicalName = techVehicle?.name ?? rawUnit;
+      // Only units the catalogue knows may be written: a stale or hand-made request must not
+      // leave a hangar entry behind that no game file describes. The catalogue is read in
+      // onDatasetsLoaded, before any matching route can be called.
+      const canonicalName = techVehicle?.name ?? knownVehicles.get(rawUnit.toLowerCase());
+      if (!canonicalName) return { ok: false, error: 'UNKNOWN_UNIT' };
       const parts = techVehicle?.parts ?? [];
 
       let added = false;
