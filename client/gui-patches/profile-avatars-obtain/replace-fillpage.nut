@@ -12,6 +12,7 @@
     let unlockId = item?.unlockId ?? ""
     if (unlockId == "")
       return
+    let self = this
     matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
       function(resp) {
         if (resp?.ok) {
@@ -21,6 +22,8 @@
             function() {
               broadcastEvent("ProfileUpdated")
               broadcastEvent("UnlocksCacheInvalidate")
+              if (self?.isValid() && "fillPage" in self)
+                self.fillPage(listId)
             }
           )
         }
@@ -61,7 +64,7 @@
     let listId = this.currentListId
     let listData = this.getListItems(listId)
     let realIdx = this.getCurrentPage(listId) * this.itemsPerPage + targetIdx
-    if (realIdx < 0 || realIdx >= listData.len())
+    if (listData == null || realIdx < 0 || realIdx >= listData.len())
       return
     let item = listData[realIdx]
     if (!item || item?.enabled)

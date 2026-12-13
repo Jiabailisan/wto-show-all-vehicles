@@ -33,6 +33,11 @@ interface CatalogueVehicleView {
 
 interface PlayerProfilesView {
   update(userId: string, change: (profile: BlkBlockView) => void): BlkBlockView;
+  updateWhen?(userId: string, change: (profile: BlkBlockView) => boolean): boolean;
+}
+
+interface UnlockShopView {
+  typeOf?(id: string): string | undefined;
 }
 
 interface ResearchVehicleView {
@@ -60,6 +65,7 @@ interface ModContextView {
     onCataloguesReady(handler: (catalogues: {
       readonly profiles?: unknown;
       readonly research?: unknown;
+      readonly unlocks?: unknown;
     }) => void | Promise<void>): void;
   };
   readonly routes: {
@@ -125,27 +131,41 @@ function stripJsoncComments(input: string): string {
     }
     out += ch;
   }
-  return out;
+  return out.replace(/,\s*([}\]])/g, '$1');
 }
 
 function loadUnhiddenVehicleIds(modDir: string, logger: ModContextView['logger']): Set<string> {
-  // Every unit the patch touches comes from the patch itself, so a missing patch file leaves
-  // nothing to shield (those units are not in the tech tree either).
+  // Only shield units that originally had `showOnlyWhenBought` (or were added by `addBlock`).
+  // Shielding `reqFeature` / `hideFeature` / platform-filtered units would mark squadron, store,
+  // and trophy vehicles as `onlyShownWhenOwned = true`, breaking normal research/buy/store flows.
   const ids = new Set<string>();
   const patchPath = join(modDir, 'client', 'packs', 'char.vromfs.bin', 'config', 'shop.blk.patch.jsonc');
   if (!existsSync(patchPath)) return ids;
   try {
     const parsed = JSON.parse(stripJsoncComments(readFileSync(patchPath, 'utf8'))) as {
-      ops?: Array<{ op?: string; path?: string[]; name?: string }>;
+      ops?: Array<{
+        op?: string;
+        path?: string[];
+        name?: string;
+        block?: { blocks?: Array<{ name?: string }> };
+      }>;
     };
     for (const op of parsed.ops ?? []) {
-      if (op.op === 'removeParam' && Array.isArray(op.path) && op.path.length > 0) {
+      if (op.op === 'removeParam' && op.name === 'showOnlyWhenBought' && Array.isArray(op.path) && op.path.length > 0) {
         const last = op.path[op.path.length - 1] ?? '';
         const unitId = last.replace(/\[\d+\]$/, '').trim().toLowerCase();
         if (unitId) ids.add(unitId);
       } else if (op.op === 'addBlock' && typeof op.name === 'string') {
-        const unitId = op.name.trim().toLowerCase();
-        if (unitId) ids.add(unitId);
+        const childBlocks = op.block?.blocks;
+        if (Array.isArray(childBlocks) && childBlocks.length > 0) {
+          for (const child of childBlocks) {
+            const childId = typeof child?.name === 'string' ? child.name.trim().toLowerCase() : '';
+            if (childId) ids.add(childId);
+          }
+        } else {
+          const unitId = op.name.trim().toLowerCase();
+          if (unitId) ids.add(unitId);
+        }
       }
     }
   } catch (err) {
@@ -176,20 +196,39 @@ function addOwnedVehicleToProfile(profile: BlkBlockView, unitName: string): bool
 function addEarnedUnlockToProfile(profile: BlkBlockView, unlockId: string): boolean {
   const unlocks = ensureProfileBlock(profile, 'unlocks');
   const existing = unlocks.blocks.find(
-    (b) => b.name === 'unlock' && b.params.some((p) => p.name === 'item' && (p.value as { value?: unknown })?.value === unlockId),
+    (b) => b.name === 'unlock' && b.params.some((p) => {
+      const v = p.value as { type?: unknown; value?: unknown } | undefined;
+      return p.name === 'item' && v?.type === 'string' && v.value === unlockId;
+    }),
   );
-  const earnedParams = [
+  if (existing) {
+    const alreadyEarned = existing.params.some((p) => {
+      const v = p.value as { type?: unknown; value?: unknown } | undefined;
+      return p.name === 'earned' && v?.type === 'bool' && v.value === true;
+    });
+    if (alreadyEarned) return false;
+  }
+  // Preserve existing stage/progress params in the sequential order the client expects:
+  // item, cachedIndex, expired, earned, [stage], [progress].
+  const stageParam = existing?.params.find((p) => {
+    const v = p.value as { type?: unknown; value?: unknown } | undefined;
+    return p.name === 'stage' && v?.type === 'int' && typeof v.value === 'number' && v.value > 0;
+  });
+  const progressParam = existing?.params.find((p) => {
+    const v = p.value as { type?: unknown; value?: unknown } | undefined;
+    return p.name === 'progress' && v?.type === 'int' && typeof v.value === 'number' && v.value > 0;
+  });
+  const earnedParams: Array<{ name: string; value: unknown }> = [
     { name: 'item', value: { type: 'string', value: unlockId } },
     { name: 'cachedIndex', value: { type: 'int', value: -1 } },
     { name: 'expired', value: { type: 'bool', value: false } },
     { name: 'earned', value: { type: 'bool', value: true } },
   ];
+  if (stageParam) earnedParams.push(stageParam);
+  if (progressParam) earnedParams.push(progressParam);
   if (existing) {
-    const alreadyEarned = existing.params.some(
-      (p) => p.name === 'earned' && (p.value as { value?: unknown })?.value === true,
-    );
     existing.params = earnedParams;
-    return !alreadyEarned;
+    return true;
   }
   unlocks.blocks.push({ name: 'unlock', params: earnedParams, blocks: [] });
   return true;
@@ -211,6 +250,7 @@ export default {
     const knownVehicles = new Map<string, string>();
     let profiles: PlayerProfilesView | undefined;
     let research: ResearchRulesView | undefined;
+    let unlocks: UnlockShopView | undefined;
 
     ctx.hooks.onDatasetsLoaded((datasets) => {
       if (!Array.isArray(datasets.vehicles)) return;
@@ -235,6 +275,7 @@ export default {
         profiles = p as PlayerProfilesView;
       }
       research = catalogues.research as ResearchRulesView | undefined;
+      unlocks = catalogues.unlocks as UnlockShopView | undefined;
       ctx.logger.info('Show & Obtain All Vehicles ready');
     });
 
@@ -256,12 +297,18 @@ export default {
       const parts = techVehicle?.parts ?? [];
 
       let added = false;
-      profiles.update(userId, (profile) => {
+      const mutate = (profile: BlkBlockView): boolean => {
         if (addOwnedVehicleToProfile(profile, canonicalName)) added = true;
         for (const part of parts) {
-          addOwnedVehicleToProfile(profile, part);
+          if (addOwnedVehicleToProfile(profile, part)) added = true;
         }
-      });
+        return added;
+      };
+      if (typeof profiles.updateWhen === 'function') {
+        profiles.updateWhen(userId, mutate);
+      } else {
+        profiles.update(userId, (profile) => { mutate(profile); });
+      }
 
       ctx.logger.info(`grant vehicle "${canonicalName}" to user=${userId} (newlyAdded=${added})`);
       return { ok: true, unit: canonicalName, newlyAdded: added };
@@ -282,26 +329,38 @@ export default {
       }
 
       const isResourceOnly = RESOURCE_ONLY_KINDS.has(kind);
-      const isFlag = kind === 'flag' || kind === 'ship_flag';
       const effectiveResKey = isResourceOnly ? (resourceKey || unlockId) : '';
-      let newlyAdded = false;
+      const targetUnlock = !isResourceOnly ? (unlockId || resourceKey) : '';
 
-      profiles.update(userId, (profile) => {
+      if (!isResourceOnly && targetUnlock && typeof unlocks?.typeOf === 'function') {
+        const knownType = unlocks.typeOf(targetUnlock);
+        if (knownType === undefined) {
+          return { ok: false, error: 'UNKNOWN_UNLOCK' };
+        }
+        if (kind === 'title' && knownType !== 'title') {
+          return { ok: false, error: 'INVALID_TITLE' };
+        }
+      }
+
+      let newlyAdded = false;
+      const mutate = (profile: BlkBlockView): boolean => {
         if (isResourceOnly) {
           if (effectiveResKey && addResourceToProfile(profile, effectiveResKey)) newlyAdded = true;
-        } else if (isFlag) {
-          if (unlockId && addEarnedUnlockToProfile(profile, unlockId)) newlyAdded = true;
-          if (resourceKey && resourceKey !== unlockId && addEarnedUnlockToProfile(profile, resourceKey)) newlyAdded = true;
-        } else {
-          const targetUnlock = unlockId || resourceKey;
-          if (targetUnlock && addEarnedUnlockToProfile(profile, targetUnlock)) newlyAdded = true;
+        } else if (targetUnlock && addEarnedUnlockToProfile(profile, targetUnlock)) {
+          newlyAdded = true;
         }
-      });
+        return newlyAdded;
+      };
+      if (typeof profiles.updateWhen === 'function') {
+        profiles.updateWhen(userId, mutate);
+      } else {
+        profiles.update(userId, (profile) => { mutate(profile); });
+      }
 
       ctx.logger.info(
-        `grant unlock kind="${kind || 'generic'}" id="${unlockId}" res="${effectiveResKey}" to user=${userId} (newlyAdded=${newlyAdded})`,
+        `grant unlock kind="${kind || 'generic'}" id="${targetUnlock || unlockId}" res="${effectiveResKey}" to user=${userId} (newlyAdded=${newlyAdded})`,
       );
-      return { ok: true, id: unlockId, resourceKey: effectiveResKey, kind, newlyAdded };
+      return { ok: true, id: targetUnlock || unlockId, resourceKey: effectiveResKey, kind, newlyAdded };
     });
   },
 };

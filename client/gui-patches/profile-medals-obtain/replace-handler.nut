@@ -8,6 +8,7 @@
   function grantMedal(name) {
     if (!this.isOwnStats || !name || this.isMedalUnlocked(name))
       return
+    let self = this
     matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
       function(resp) {
         if (resp?.ok) {
@@ -17,6 +18,11 @@
             function() {
               broadcastEvent("ProfileUpdated")
               broadcastEvent("UnlocksCacheInvalidate")
+              if (self?.isValid()) {
+                let medalsObj = self.scene.findObject("medals_zone")
+                if (checkObj(medalsObj))
+                  self.onMedalSelect(medalsObj)
+              }
             }
           )
         }
@@ -33,7 +39,7 @@
     if (checkObj(medalsObj)) {
       let idx = medalsObj.getValue()
       let itemObj = idx >= 0 && idx < medalsObj.childrenCount() ? medalsObj.getChild(idx) : null
-      name = checkObj(itemObj) && itemObj?.id
+      name = checkObj(itemObj) ? itemObj?.id : null
     }
     if (!name && this.selectedMedal?.country)
       name = this.selectedMedal?[this.selectedMedal.country]
@@ -60,7 +66,7 @@
         targetChild = obj.getChild(v)
       }
     }
-    let name = checkObj(targetChild) && targetChild?.id
+    let name = checkObj(targetChild) ? targetChild?.id : null
     if (!name || this.isMedalUnlocked(name))
       return
     if (targetIdx >= 0 && obj.getValue() != targetIdx)

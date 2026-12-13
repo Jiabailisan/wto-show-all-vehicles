@@ -18,6 +18,7 @@
             { showProgressBox = false },
             function() {
               broadcastEvent("ProfileUpdated")
+              broadcastEvent("UnlocksCacheInvalidate")
               if (self?.isValid()) {
                 self.decalsCache = null
                 self.prepareDecals()
@@ -60,7 +61,7 @@
       obj.setValue(targetIdx)
     let decalId = targetChild?.isValid() ? (targetChild?.id ?? "") : this.selectedDecal
     let decor = decalId != ""
-      ? this.decalsCache.findvalue(@(v) v.decal.id == decalId)?.decal
+      ? this.decalsCache?.findvalue(@(v) v.decal.id == decalId)?.decal
       : this.getCurrentDecal()
     if (!decor || decor.isUnlocked())
       return

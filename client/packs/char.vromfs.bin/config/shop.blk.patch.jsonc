@@ -5123,6 +5123,934 @@
         "us_pce_842_class"
       ],
       "name": "hideFeature"
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_usa",
+        "aviation",
+        "range[6]"
+      ],
+      "name": "wto_nuclear_usa_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "b_57b_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "b-29_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "canberra_bimk6_usa_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_105d_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "jaguar_a_usa_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_111f_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 7
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_16a_block_15_adf_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]"
+      ],
+      "name": "wto_nuclear_germany_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "b-29_germany_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "canberra_bimk6_germany_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "jaguar_a_germany_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_16a_block_15_adf_germany_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          },
+          {
+            "name": "tornado_ids_de_assta1_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]"
+      ],
+      "name": "wto_nuclear_ussr_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "il_28_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "tu_4_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "su_17m4_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "su-7bkl_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "su_24m_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 7
+                }
+              }
+            ]
+          },
+          {
+            "name": "mig_29smt_9_19_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]"
+      ],
+      "name": "wto_nuclear_britain_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "b-29_uk_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "canberra_bimk6_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "jaguar_a_uk_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_16a_block_15_adf_britain_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          },
+          {
+            "name": "tornado_ids_de_assta1_britain_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_japan",
+        "aviation",
+        "range[6]"
+      ],
+      "name": "wto_nuclear_japan_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "b_57b_japan_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "b-29_japan_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "canberra_bimk6_japan_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_105d_japan_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "jaguar_a_japan_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_111f_japan_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 7
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_2a_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_china",
+        "aviation",
+        "range[5]"
+      ],
+      "name": "wto_nuclear_china_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "il_28_china_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "tu_4_china_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "su_17m4_china_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "su-7bkl_china_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "jh_7a_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 7
+                }
+              }
+            ]
+          },
+          {
+            "name": "su_24m_china_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 7
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_16a_block_20_mlu_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          },
+          {
+            "name": "j_10a_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[6]"
+      ],
+      "name": "wto_nuclear_italy_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "b-29_italy_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "canberra_bimk6_italy_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "jaguar_a_italy_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_16a_block_15_adf_italy_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          },
+          {
+            "name": "tornado_ids_de_assta1_italy_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          },
+          {
+            "name": "tornado_ids_it_mod95_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]"
+      ],
+      "name": "wto_nuclear_france_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "b-29_france_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "canberra_bimk6_france_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "jaguar_a_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_16a_block_15_adf_france_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          },
+          {
+            "name": "tornado_ids_de_assta1_france_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_sweden",
+        "aviation",
+        "range[5]"
+      ],
+      "name": "wto_nuclear_sweden_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "b-29_sweden_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "canberra_bimk6_sweden_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "jaguar_a_sweden_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_16a_block_15_adf_sweden_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          },
+          {
+            "name": "tornado_ids_de_assta1_sweden_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [
+        "country_israel",
+        "aviation",
+        "range[5]"
+      ],
+      "name": "wto_nuclear_israel_group",
+      "block": {
+        "params": [
+          {
+            "name": "reqAir",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "b-29_iaf_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "canberra_bimk6_iaf_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          {
+            "name": "jaguar_a_iaf_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 6
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_111f_iaf_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 7
+                }
+              }
+            ]
+          },
+          {
+            "name": "f_16d_block_40_barak_2_killstreak",
+            "params": [
+              {
+                "name": "rank",
+                "value": {
+                  "type": "int",
+                  "value": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

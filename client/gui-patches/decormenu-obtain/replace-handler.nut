@@ -12,7 +12,7 @@
       return
 
     let resType = this.curDecorType?.resourceType ?? "decal"
-    let kind = resType == "attachable" ? "attachable" : (resType == "ship_flag" ? "flag" : "decal")
+    let kind = resType == "attachable" ? "attachable" : ((resType == "ship_flag" || resType == "flag") ? "flag" : "decal")
     let locKey = kind == "attachable" ? "wto/showAllVehicles/obtainAttachable"
       : (kind == "decal" ? "wto/showAllVehicles/obtainDecal" : "wto/showAllVehicles/obtainItem")
     let resKey = decorator.id

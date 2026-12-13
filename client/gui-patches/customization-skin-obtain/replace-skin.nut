@@ -9,7 +9,7 @@
   }
 
   function grantCustomizationSkin(skinName) {
-    if (!this.unit || !skinName || skinName == "" || skinName == "default")
+    if (!this.unit || !skinName || skinName == "" || skinName == "default" || skinName == "auto")
       return
     let sourceUnitName = this.getSkinSourceUnitName()
     let fullSkinId = getSkinId(sourceUnitName, skinName)
@@ -50,11 +50,11 @@
       if (idx >= 0 && idx < this.skinList.values.len())
         skinName = this.skinList.values[idx]
     }
-    if (!skinName || skinName == "" || skinName == "default")
+    if (!skinName || skinName == "" || skinName == "default" || skinName == "auto")
       return
     let idx = this.skinList.values.indexof(skinName) ?? -1
     let dec = this.skinList.decorators?[idx]
-    if (dec != null && dec.isUnlocked())
+    if (dec == null || dec.isUnlocked())
       return
     this.grantCustomizationSkin(skinName)
   }
