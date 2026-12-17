@@ -1,7 +1,7 @@
 # WT-Offline 全载具与全外观显示及右键获取 / Show All Vehicles & Unlocks (Right-Click Obtain)
 
 - Mod ID: `jiabailisan.show-all-vehicles`
-- Version: `1.2.2`
+- Version: `1.3.0`
 - Author: `Jiabailisan`
 - Target: `WT-Offline` (`format: 1`, `api_version: "0.1-experimental"`, `2.61.0.*`)
 - License: [AGPL-3.0](LICENSE)
@@ -17,6 +17,7 @@
    - **头像（含头像框）**：个人资料头像/头像框选择页 — 右键或点击 **「获取此头像 / 获取此项」**
    - **勋章**：个人资料「勋章」页 — 右键或点击 **「获取此勋章」**
 3. **非侵入、不污染存档**：仅放行前端可见性，不自动塞入未请求的解锁项；右键获取后即时写入本地存档并刷新，原版购买与成就进度流程 100% 保留。（注：部分在线下载贴花/市场涂装需在启动器导入在线版 `cache/content` 贴花缓存，否则游戏按默认机制显示占位图。）
+4. **成员组界面「一键王牌」**：成员组窗口底部新增「一键王牌」按钮；点击后将当前成员组的固定翼/直升机（air）、坦克（tank）、舰艇（ship）、步兵（human）全部技能提升至上限，同时将当前成员组已训练载具的资质（`spec`）全部设为王牌（Ace），刷新成员组等级、技能面板与载具资质显示。技能全满的成员组会在档案刷新时自动保持所有已训练载具（含之后换入/新训练的固定翼、直升机、坦克、舰艇、步兵载具）为王牌资质。
 
 ## 安装方法 / Installation
 1. 解压 `wto-show-all-vehicles.zip` 得到 `wto-show-all-vehicles/` 文件夹。

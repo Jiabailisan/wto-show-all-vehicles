@@ -1,0 +1,2 @@
+  curUnit = null
+  isCrewUpgradeInProgress = false
