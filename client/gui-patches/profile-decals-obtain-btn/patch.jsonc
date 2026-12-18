@@ -1,0 +1,23 @@
+{
+  "id": "jiabailisan-show-all-vehicles/profile-decals-obtain-btn",
+  "title": "Wire Profile Decals obtain button and right-click in the reactive page",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.19",
+      "file": "reactivegui/user/decalspage.nut",
+      "edits": [
+        {
+          "find": "find-button-263.nut",
+          "replace": "replace-button-263.nut"
+        },
+        {
+          "find": "find-click-263.nut",
+          "replace": "replace-click-263.nut"
+        }
+      ]
+    }
+  ]
+}

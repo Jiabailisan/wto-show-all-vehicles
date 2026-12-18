@@ -10,7 +10,7 @@
     if (!checkObj(this.scene.findObject("btn_wto_obtain_image"))) {
       let favBtn = this.scene.findObject("btn_fav")
       if (checkObj(favBtn)) {
-        let btnBlk = "Button_text {\n  id:t='btn_wto_obtain_image'\n  text:t='#wto/showAllVehicles/obtainItem'\n  on_click:t='onObtainCurrentImage'\n  showButtonImageOnConsole:t='no'\n  visualStyle:t='secondary'\n  class:t='image'\n  img { background-image:t='#ui/gameuiskin#sh_unlockachievement.svg' }\n  buttonWink {}\n  ButtonImg {}\n}"
+        let btnBlk = "Button_text {\n  id:t='btn_wto_obtain_image'\n  text:t='#wto/showAllVehicles/obtainFrame'\n  on_click:t='onObtainCurrentImage'\n  showButtonImageOnConsole:t='no'\n  visualStyle:t='secondary'\n  class:t='image'\n  img { background-image:t='#ui/gameuiskin#sh_unlockachievement.svg' }\n  buttonWink {}\n  ButtonImg {}\n}"
         this.guiScene.prependWithBlk(favBtn.getParent(), btnBlk, this)
       }
     }
@@ -19,4 +19,4 @@
     if (canWtoObtain && checkObj(obtainBtn))
       obtainBtn.setValue(loc(this.currentListId == "pilotIcon"
         ? "wto/showAllVehicles/obtainAvatar"
-        : "wto/showAllVehicles/obtainItem"))
+        : "wto/showAllVehicles/obtainFrame"))

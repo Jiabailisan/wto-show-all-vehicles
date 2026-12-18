@@ -5,18 +5,7 @@
     actions.append({
       actionName   = "wto_obtain_vehicle"
       action       = function() {
-        matchingApiFunc("wto_mod.show_all_vehicles.grant",
-          function(resp) {
-            if (resp?.ok) {
-              addTask(
-                char_send_action_and_load_profile("cln_upd_entitlements_full"),
-                { showProgressBox = false },
-                @() broadcastEvent("UnitBought", { unitName = obtainUnitName, needSelectCrew = true })
-              )
-            }
-          },
-          { unit = obtainUnitName }
-        )
+        wtoObtain({ unit = obtainUnitName }, @() broadcastEvent("UnitBought", { unitName = obtainUnitName, needSelectCrew = true }))
       }
       text         = loc("wto/showAllVehicles/obtainTitle")
       show         = true

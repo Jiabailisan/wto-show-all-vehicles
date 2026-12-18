@@ -11,27 +11,16 @@
       return
     let resKey = skin.skinId
     let self = this
-    matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-      function(resp) {
-        if (resp?.ok) {
-          addTask(
-            char_send_action_and_load_profile("cln_upd_entitlements_full"),
-            { showProgressBox = false },
-            function() {
-              broadcastEvent("ProfileUpdated")
-              broadcastEvent("UnlocksCacheInvalidate")
-              if (self?.isValid()) {
-                self.skinsCache = null
-                self.prepareSkins()
-                self.updateTotalReceived()
-                self.onSkinsCategorySelect(self.selectedCategory)
-              }
-            }
-          )
-        }
-      },
-      { id = resKey, resourceKey = resKey, kind = "skin" }
-    )
+    wtoObtain({ id = resKey, resourceKey = resKey, kind = "skin" }, function() {
+      broadcastEvent("ProfileUpdated")
+      broadcastEvent("UnlocksCacheInvalidate")
+      if (self?.isValid()) {
+        self.skinsCache = null
+        self.prepareSkins()
+        self.updateTotalReceived()
+        self.onSkinsCategorySelect(self.selectedCategory)
+      }
+    })
   }
 
   function onObtainCurrentSkin(_obj) {

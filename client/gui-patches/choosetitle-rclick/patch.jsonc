@@ -7,6 +7,24 @@
   ],
   "variants": [
     {
+      "written_for": "2.63.0.19",
+      "file": "reactivegui/user/titlepicker.nut",
+      "edits": [
+        {
+          "find": "find-rclick-263.nut",
+          "replace": "replace-rclick-263.nut"
+        },
+        {
+          "find": "find-button-263.nut",
+          "replace": "replace-button-263.nut"
+        },
+        {
+          "find": "find-nav-263.nut",
+          "replace": "replace-nav-263.nut"
+        }
+      ]
+    },
+    {
       "written_for": "2.61.0.58",
       "file": "gui/profile/choosetitle.tpl",
       "edits": [

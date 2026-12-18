@@ -1,0 +1,1 @@
+    let imageType = tab.id

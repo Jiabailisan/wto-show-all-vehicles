@@ -8,32 +8,21 @@
     if (!title || title == "" || this.isOwnTitle(title))
       return
     let self = this
-    matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-      function(resp) {
-        if (resp?.ok) {
-          addTask(
-            char_send_action_and_load_profile("cln_upd_entitlements_full"),
-            { showProgressBox = false },
-            function() {
-              broadcastEvent("ProfileUpdated")
-              broadcastEvent("UnlocksCacheInvalidate")
-              broadcastEvent("MyStatsUpdated")
-              if (self?.isValid()) {
-                if (!self.ownTitles.contains(title))
-                  self.ownTitles.append(title)
-                let itemObj = targetChild?.isValid()
-                  ? targetChild
-                  : self.scene.findObject("titles_list")?.findObject(title)
-                if (itemObj?.isValid())
-                  itemObj["isLocked"] = "no"
-                self.updateButtons()
-              }
-            }
-          )
-        }
-      },
-      { id = title, kind = "title" }
-    )
+    wtoObtain({ id = title, kind = "title" }, function() {
+      broadcastEvent("ProfileUpdated")
+      broadcastEvent("UnlocksCacheInvalidate")
+      broadcastEvent("MyStatsUpdated")
+      if (self?.isValid()) {
+        if (!self.ownTitles.contains(title))
+          self.ownTitles.append(title)
+        let itemObj = targetChild?.isValid()
+          ? targetChild
+          : self.scene.findObject("titles_list")?.findObject(title)
+        if (itemObj?.isValid())
+          itemObj["isLocked"] = "no"
+        self.updateButtons()
+      }
+    })
   }
 
   function onObtainTitle(_obj) {

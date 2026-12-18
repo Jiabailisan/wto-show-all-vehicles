@@ -7,6 +7,28 @@
   ],
   "variants": [
     {
+      "written_for": "2.63.0.19",
+      "file": "scripts/user/decals/decalspagepublisher.nut",
+      "edits": [
+        {
+          "find": "find-imports-263.nut",
+          "replace": "replace-imports-263.nut"
+        },
+        {
+          "find": "find-grant-263.nut",
+          "replace": "replace-grant-263.nut"
+        },
+        {
+          "find": "find-button-263.nut",
+          "replace": "replace-button-263.nut"
+        },
+        {
+          "find": "find-menu-263.nut",
+          "replace": "replace-menu-263.nut"
+        }
+      ]
+    },
+    {
       "written_for": "2.61.0.58",
       "file": "scripts/user/decals/decalshandler.nut",
       "edits": [

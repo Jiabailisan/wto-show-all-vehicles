@@ -13,23 +13,12 @@
     if (unlockId == "")
       return
     let self = this
-    matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-      function(resp) {
-        if (resp?.ok) {
-          addTask(
-            char_send_action_and_load_profile("cln_upd_entitlements_full"),
-            { showProgressBox = false },
-            function() {
-              broadcastEvent("ProfileUpdated")
-              broadcastEvent("UnlocksCacheInvalidate")
-              if (self?.isValid() && "fillPage" in self)
-                self.fillPage(listId)
-            }
-          )
-        }
-      },
-      { id = unlockId, kind = isPilot ? "pilot" : "frame" }
-    )
+    wtoObtain({ id = unlockId, kind = isPilot ? "pilot" : "frame" }, function() {
+      broadcastEvent("ProfileUpdated")
+      broadcastEvent("UnlocksCacheInvalidate")
+      if (self?.isValid() && "fillPage" in self)
+        self.fillPage(listId)
+    })
   }
 
   function onObtainCurrentImage(_obj) {
@@ -75,7 +64,7 @@
       return
     let self = this
     openRightClickMenu([{
-      text = loc(isPilot ? "wto/showAllVehicles/obtainAvatar" : "wto/showAllVehicles/obtainItem")
+      text = loc(isPilot ? "wto/showAllVehicles/obtainAvatar" : "wto/showAllVehicles/obtainFrame")
       action = @() self.grantImageItem(listId, item)
     }], this)
   }

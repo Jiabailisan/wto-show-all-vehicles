@@ -1,0 +1,1 @@
+      onClick = @() sendAction("skin", { id })

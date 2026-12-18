@@ -14,30 +14,14 @@
     let sourceUnitName = this.getSkinSourceUnitName()
     let fullSkinId = getSkinId(sourceUnitName, skinName)
     let self = this
-    matchingApiFunc("wto_mod.show_all_vehicles.grant_unlock",
-      function(resp) {
-        if (resp?.ok) {
-          addTask(
-            char_send_action_and_load_profile("cln_upd_entitlements_full"),
-            { showProgressBox = false },
-            function() {
-              broadcastEvent("ProfileUpdated")
-              broadcastEvent("UnlocksCacheInvalidate")
-              if (self?.isValid()) {
-                if (self.isUnitOwn && !self.previewMode) {
-                  self.applySkin(skinName, false)
-                  self.updateMainGuiElements()
-                } else {
-                  self.updateSkinList()
-                  self.updateButtons()
-                }
-              }
-            }
-          )
-        }
-      },
-      { id = fullSkinId, resourceKey = fullSkinId, kind = "skin" }
-    )
+    wtoObtain({ id = fullSkinId, resourceKey = fullSkinId, kind = "skin" }, function() {
+      broadcastEvent("ProfileUpdated")
+      broadcastEvent("UnlocksCacheInvalidate")
+      if (self?.isValid()) {
+        self.updateSkinList()
+        self.updateButtons()
+      }
+    })
   }
 
   function onObtainPreviewSkin(_obj) {

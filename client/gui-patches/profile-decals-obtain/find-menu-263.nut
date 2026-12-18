@@ -1,0 +1,2 @@
+    page.isDecalShown = true
+    publish()

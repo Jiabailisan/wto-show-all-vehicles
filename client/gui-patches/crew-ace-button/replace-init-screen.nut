@@ -1,5 +1,5 @@
-    this.initUnitTypeSelector()
-    this.initMainParams(true)
-    this.ensureWtoAceCrewButton()
+  function initMainParams(reloadSkills = true) {
+    if (!this.scene?.isValid())
+      return
 
-    this.checkAndSetWindowSizeAndPos()
+    this.ensureWtoAceCrewButton()

@@ -1,0 +1,31 @@
+{
+  "id": "jiabailisan-show-all-vehicles/profile-avatars-picker",
+  "title": "Add right-click Obtain menu to reactive avatar and frame tiles",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.19",
+      "file": "reactivegui/user/profileimagepicker.nut",
+      "edits": [
+        {
+          "find": "find-tile-state.nut",
+          "replace": "replace-tile-state.nut"
+        },
+        {
+          "find": "find-tile-menu.nut",
+          "replace": "replace-tile-menu.nut"
+        },
+        {
+          "find": "find-tile-click.nut",
+          "replace": "replace-tile-click.nut"
+        },
+        {
+          "find": "find-tile-art.nut",
+          "replace": "replace-tile-art.nut"
+        }
+      ]
+    }
+  ]
+}

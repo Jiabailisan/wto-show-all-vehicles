@@ -4947,6 +4947,76 @@
       "name": "reqFeature"
     },
     {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "army",
+        "range[6]",
+        "us_himag"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_aero_nkl_26"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "army",
+        "range[6]",
+        "ussr_aero_nkl_26_42"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_ussr",
+        "aviation",
+        "range[6]",
+        "su_22m4_iriaf"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "ships",
+        "range[4]",
+        "uk_battleship_king_georg_v"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_france",
+        "aviation",
+        "range[6]",
+        "r_38_belgium"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_sweden",
+        "army",
+        "range[6]",
+        "sw_aero_mr_vp"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
       "op": "addBlock",
       "path": [
         "country_ussr",

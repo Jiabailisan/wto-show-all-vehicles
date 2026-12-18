@@ -1,3 +1,5 @@
   curUnit = null
   isCrewUpgradeInProgress = false
-  wtoAceInProgress = false
+  wtoAceCrewId = null
+  wtoAceStatus = null
+  wtoAceAction = null

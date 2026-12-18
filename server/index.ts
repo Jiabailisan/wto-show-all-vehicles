@@ -18,11 +18,12 @@
  *       matches `unlock-purchase.ts` & `player-card-rules.ts`).
  * - Registers matching RPC `wto_mod.show_all_vehicles.ace_crew` to max every crew skill
  *   (aircraft/helicopter, tank, ship, infantry) and set all trained vehicles to Ace (`spec:i=2`).
- *   The `profile.onRefresh` hook keeps trained vehicles Ace on fully maxed crews, so vehicles
- *   trained or swapped in later (for example a tank after an aircraft) also get Ace.
+ *   Only explicit per-player crew selections persist on refresh. Sending maintain:false
+ *   cancels future upgrades without downgrading previously earned or granted qualifications.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { validateGrant, type DecorShopView, type UnlockShopView } from './resources.ts';
 
 interface BlkBlockView {
   name: string;
@@ -37,11 +38,24 @@ interface CatalogueVehicleView {
 
 interface PlayerProfilesView {
   update(userId: string, change: (profile: BlkBlockView) => void): BlkBlockView;
-  updateWhen?(userId: string, change: (profile: BlkBlockView) => boolean): boolean;
+  updateWhen?(userId: string, change: (profile: BlkBlockView) => boolean): BlkBlockView | undefined;
 }
 
-interface UnlockShopView {
-  typeOf?(id: string): string | undefined;
+// updateWhen returns undefined for an already owned item: that is a successful no-op.
+function persistGrant(profiles: PlayerProfilesView, userId: string, mutate: (p: BlkBlockView) => boolean): boolean {
+  let changed: boolean | undefined;
+  const apply = (profile: BlkBlockView) => {
+    changed = mutate(profile);
+    return changed;
+  };
+  try {
+    const saved = profiles.updateWhen
+      ? profiles.updateWhen(userId, apply)
+      : profiles.update(userId, apply);
+    return changed === false || saved !== undefined;
+  } catch {
+    return false;
+  }
 }
 
 interface CrewSkillFactsView {
@@ -64,6 +78,9 @@ interface ResearchRulesView {
 }
 
 interface ModContextView {
+  readonly storage: {
+    forPlayer(userId: string): { read(): unknown; write(value: unknown): void };
+  };
   readonly modDir: string;
   readonly logger: {
     info(message: string): void;
@@ -77,6 +94,7 @@ interface ModContextView {
     onCataloguesReady(handler: (catalogues: {
       readonly profiles?: unknown;
       readonly research?: unknown;
+      readonly decor?: unknown;
       readonly unlocks?: unknown;
       readonly crew?: unknown;
     }) => void | Promise<void>): void;
@@ -99,7 +117,6 @@ interface ModContextView {
 }
 
 const FORBIDDEN_IDS = new Set(['__proto__', 'constructor', 'prototype']);
-const RESOURCE_ONLY_KINDS = new Set(['skin', 'decal', 'attachable']);
 
 const CREW_MEMBER = 'crewMember_0';
 const ACE_SPEC = 2;
@@ -345,19 +362,43 @@ function crewSkillMax(catalogue: CrewSkillCatalogueView | undefined, page: strin
   return Number.isInteger(max) && max > 0 ? max : fallback;
 }
 
-function crewSkillsMaxed(crew: BlkBlockView, catalogue: CrewSkillCatalogueView | undefined): boolean {
-  for (const slot of CREW_SKILL_SLOTS) {
-    const page = crew.blocks.find((b) => b.name === slot.page);
-    const member = page?.blocks.find((b) => b.name === CREW_MEMBER);
-    if (!member) return false;
-    for (const entry of slot.skills) {
-      const max = crewSkillMax(catalogue, slot.page, entry.skill, entry.max);
-      const value = member.params.find((p) => p.name === entry.skill)?.value as { type?: unknown; value?: unknown } | undefined;
-      const current = value?.type === 'int64' || value?.type === 'int' ? Number(value.value) : NaN;
-      if (!Number.isFinite(current) || current < max) return false;
-    }
+// Keep mod flags out of profile.blk. Never infer consent from skill levels.
+function parseCrewId(raw: unknown): number | undefined {
+  const id = typeof raw === 'string' && /^\d+$/.test(raw.trim()) ? Number(raw) : raw;
+  return typeof id === 'number' && Number.isInteger(id) && id >= 0 && id <= 999 ? id : undefined;
+}
+
+function crewNames(names: unknown): Set<string> {
+  if (!Array.isArray(names) || !names.every((name) => typeof name === 'string' && /^c(?:0|[1-9]\d{0,2})$/.test(name))) {
+    throw new Error('invalid crew selection');
   }
-  return true;
+  return new Set(names);
+}
+
+function crewStatus(crewId: number, selection: { crews: Set<string>; off: Set<string> }) {
+  const name = `c${crewId}`;
+  const maintaining = selection.crews.has(name);
+  return { ok: true, crewId, used: maintaining || selection.off.has(name), maintaining };
+}
+
+function readAceSelection(ctx: ModContextView, userId: string, seen: Set<string>, editing = false) {
+  try {
+    const store = ctx.storage.forPlayer(userId);
+    // The host also returns undefined on I/O errors. Never reset a known record.
+    let raw = store.read();
+    if (raw === undefined && (editing || seen.has(userId))) raw = store.read();
+    if (raw !== undefined) seen.add(userId);
+    else if (seen.has(userId)) throw new Error('missing previous player data');
+    const data = raw === undefined ? {} : raw;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('invalid player data');
+    // Legacy aceCrews already records both use and active maintenance.
+    const crews = crewNames('aceCrews' in data ? data.aceCrews : []);
+    const off = crewNames('aceCrewsOff' in data ? data.aceCrewsOff : []);
+    return { store, data, crews, off };
+  } catch {
+    ctx.logger.warn(`Could not read Ace selection (user=${userId})`);
+    return undefined;
+  }
 }
 
 function setTrainedVehiclesAce(crew: BlkBlockView): number {
@@ -427,11 +468,13 @@ function upgradeCrewToAce(
 
 export default {
   setup(ctx: ModContextView): void {
+    const seenAceStores = new Set<string>();
     const unhiddenVehicleIds = loadUnhiddenVehicleIds(ctx.modDir, ctx.logger);
     /** Every unit name the server's catalogue has, lower-cased to the name it is spelled with. */
     const knownVehicles = new Map<string, string>();
     let profiles: PlayerProfilesView | undefined;
     let research: ResearchRulesView | undefined;
+    let decor: DecorShopView | undefined;
     let unlocks: UnlockShopView | undefined;
     let crewCatalogue: CrewSkillCatalogueView | undefined;
 
@@ -458,26 +501,26 @@ export default {
         profiles = p as PlayerProfilesView;
       }
       research = catalogues.research as ResearchRulesView | undefined;
+      decor = catalogues.decor as DecorShopView | undefined;
       unlocks = catalogues.unlocks as UnlockShopView | undefined;
       const crew = catalogues.crew as Partial<CrewSkillCatalogueView> | undefined;
       if (crew && typeof crew.skill === 'function') crewCatalogue = crew as CrewSkillCatalogueView;
       ctx.logger.info('Show & Obtain All Vehicles ready');
     });
 
-    // A one-click crew keeps its Ace status after normal hangar/lineup changes: WT-Offline's
-    // train actions append a new `trained` entry without `spec`, which would leave a freshly
-    // trained tank/ship/aircraft on a maxed crew at Basic qualification. Re-assert Ace on every
-    // profile refresh (before updates are saved and returned to the client) for fully maxed crews.
+    // Training can append a trained vehicle without a spec. Only restore selected crews.
     ctx.hooks.profile.onRefresh((profile, userId) => {
       const crews = profile.blocks.find((b) => b.name === 'crews');
       if (!crews) return;
+      const selection = readAceSelection(ctx, userId, seenAceStores);
+      if (!selection?.crews.size) return;
       let specsChanged = 0;
       for (const crew of crews.blocks) {
-        if (!crewSkillsMaxed(crew, crewCatalogue)) continue;
+        if (!selection.crews.has(crew.name)) continue;
         specsChanged += setTrainedVehiclesAce(crew);
       }
       if (specsChanged > 0) {
-        ctx.logger.info(`kept ${specsChanged} vehicle(s) on maxed crews at Ace qualification (user=${userId})`);
+        ctx.logger.info(`kept ${specsChanged} vehicle(s) on selected crews at Ace qualification (user=${userId})`);
       }
     });
 
@@ -506,26 +549,56 @@ export default {
         }
         return added;
       };
-      if (typeof profiles.updateWhen === 'function') {
-        profiles.updateWhen(userId, mutate);
-      } else {
-        profiles.update(userId, (profile) => { mutate(profile); });
+      if (!persistGrant(profiles, userId, mutate)) {
+        ctx.logger.warn('Could not confirm grant profile update');
+        return { ok: false, error: 'PROFILE_NOT_SAVED' };
       }
 
       ctx.logger.info(`grant vehicle "${canonicalName}" to user=${userId} (newlyAdded=${added})`);
       return { ok: true, unit: canonicalName, newlyAdded: added };
     });
 
+    ctx.routes.matching.register('wto_mod.show_all_vehicles.get_crew_status', ({ userId, params }) => {
+      if (!userId) return { ok: false, error: 'NO_USER' };
+      const crewId = parseCrewId(params?.crewId);
+      if (crewId === undefined) return { ok: false, error: 'INVALID_CREW' };
+      const selection = readAceSelection(ctx, userId, seenAceStores);
+      return selection ? crewStatus(crewId, selection) : { ok: false, error: 'ACE_STORAGE_UNAVAILABLE' };
+    });
+
     ctx.routes.matching.register('wto_mod.show_all_vehicles.ace_crew', ({ userId, params }) => {
       if (!profiles) return { ok: false, error: 'PROFILES_NOT_READY' };
       if (!userId) return { ok: false, error: 'NO_USER' };
 
-      const rawCrewId = params.crewId;
-      const crewId = typeof rawCrewId === 'number'
-        ? rawCrewId
-        : typeof rawCrewId === 'string' && /^\d+$/.test(rawCrewId.trim()) ? Number(rawCrewId.trim()) : Number.NaN;
-      if (!Number.isInteger(crewId) || crewId < 0 || crewId > 999) {
+      const crewId = parseCrewId(params?.crewId);
+      if (crewId === undefined) {
         return { ok: false, error: 'INVALID_CREW' };
+      }
+
+      if (params.maintain !== undefined && typeof params.maintain !== 'boolean') {
+        return { ok: false, error: 'INVALID_MAINTAIN' };
+      }
+      const selection = readAceSelection(ctx, userId, seenAceStores, true);
+      if (!selection) return { ok: false, error: 'ACE_STORAGE_UNAVAILABLE' };
+      const { store, data, crews, off } = selection;
+      const name = `c${crewId}`;
+      const persist = (): boolean => {
+        try {
+          store.write({ ...data, aceCrews: [...crews], aceCrewsOff: [...off] });
+          seenAceStores.add(userId);
+          return true;
+        } catch {
+          ctx.logger.warn(`Could not save Ace selection (user=${userId})`);
+          return false;
+        }
+      };
+      // Cancellation must not trigger a profile refresh while the old flag is active.
+      if (params.maintain === false) {
+        if (crews.delete(name)) {
+          off.add(name);
+          if (!persist()) return { ok: false, error: 'ACE_STORAGE_WRITE_FAILED' };
+        }
+        return { ...crewStatus(crewId, selection), skillsChanged: 0, specsChanged: 0 };
       }
 
       let outcome: { skillsChanged: number; specsChanged: number } | undefined;
@@ -533,19 +606,31 @@ export default {
         outcome = upgradeCrewToAce(profile, crewId, crewCatalogue);
         return outcome !== undefined;
       };
-      if (typeof profiles.updateWhen === 'function') {
-        profiles.updateWhen(userId, mutate);
-      } else {
-        profiles.update(userId, (profile) => { mutate(profile); });
+      let saved: BlkBlockView | undefined;
+      try {
+        saved = typeof profiles.updateWhen === 'function'
+          ? profiles.updateWhen(userId, mutate)
+          : profiles.update(userId, (profile) => { mutate(profile); });
+      } catch {
+        ctx.logger.warn(`Could not save Ace profile (user=${userId})`);
+        return { ok: false, error: 'PROFILE_NOT_SAVED' };
       }
       if (!outcome) return { ok: false, error: 'CREW_NOT_FOUND' };
+      if (!saved) return { ok: false, error: 'PROFILE_NOT_SAVED' };
+      // These are separate saves: never enable automatic upgrades before profile success.
+      if (!crews.has(name)) {
+        crews.add(name);
+        off.delete(name);
+        if (!persist()) {
+          return { ok: false, error: 'ACE_STORAGE_WRITE_FAILED', crewId, profileUpdated: true, ...outcome };
+        }
+      }
 
       ctx.logger.info(
         `made crew c${crewId} ace for user=${userId} (skillsChanged=${outcome.skillsChanged}, specsChanged=${outcome.specsChanged})`,
       );
       return {
-        ok: true,
-        crewId,
+        ...crewStatus(crewId, selection),
         skillsChanged: outcome.skillsChanged,
         specsChanged: outcome.specsChanged,
       };
@@ -555,49 +640,35 @@ export default {
       if (!profiles) return { ok: false, error: 'PROFILES_NOT_READY' };
       if (!userId) return { ok: false, error: 'NO_USER' };
 
-      const rawUnlockId = typeof params.id === 'string' ? params.id.trim() : '';
-      const rawResourceKey = typeof params.resourceKey === 'string' ? params.resourceKey.trim() : '';
       const kind = typeof params.kind === 'string' ? params.kind.trim().toLowerCase() : '';
-
-      const unlockId = isValidIdentifier(rawUnlockId) ? rawUnlockId : '';
-      const resourceKey = isValidIdentifier(rawResourceKey) ? rawResourceKey : '';
-      if (!unlockId && !resourceKey) {
+      const { id: unlockId = '', resourceKey = '' } = params;
+      if (typeof unlockId !== 'string' || typeof resourceKey !== 'string' ||
+          (unlockId && (unlockId !== unlockId.trim() || !isValidIdentifier(unlockId))) ||
+          (resourceKey && (resourceKey !== resourceKey.trim() || !isValidIdentifier(resourceKey)))) {
         return { ok: false, error: 'INVALID_UNLOCK' };
       }
-
-      const isResourceOnly = RESOURCE_ONLY_KINDS.has(kind);
-      const effectiveResKey = isResourceOnly ? (resourceKey || unlockId) : '';
-      const targetUnlock = !isResourceOnly ? (unlockId || resourceKey) : '';
-
-      if (!isResourceOnly && targetUnlock && typeof unlocks?.typeOf === 'function') {
-        const knownType = unlocks.typeOf(targetUnlock);
-        if (knownType === undefined) {
-          return { ok: false, error: 'UNKNOWN_UNLOCK' };
-        }
-        if (kind === 'title' && knownType !== 'title') {
-          return { ok: false, error: 'INVALID_TITLE' };
-        }
-      }
+      const grant = validateGrant(kind, unlockId, resourceKey, decor, unlocks, knownVehicles);
+      if ('error' in grant) return { ok: false, error: grant.error };
+      const { effectiveResKey, targetUnlock } = grant;
 
       let newlyAdded = false;
       const mutate = (profile: BlkBlockView): boolean => {
-        if (isResourceOnly) {
-          if (effectiveResKey && addResourceToProfile(profile, effectiveResKey)) newlyAdded = true;
+        if (effectiveResKey) {
+          if (addResourceToProfile(profile, effectiveResKey)) newlyAdded = true;
         } else if (targetUnlock && addEarnedUnlockToProfile(profile, targetUnlock)) {
           newlyAdded = true;
         }
         return newlyAdded;
       };
-      if (typeof profiles.updateWhen === 'function') {
-        profiles.updateWhen(userId, mutate);
-      } else {
-        profiles.update(userId, (profile) => { mutate(profile); });
+      if (!persistGrant(profiles, userId, mutate)) {
+        ctx.logger.warn('Could not confirm grant profile update');
+        return { ok: false, error: 'PROFILE_NOT_SAVED' };
       }
 
       ctx.logger.info(
-        `grant unlock kind="${kind || 'generic'}" id="${targetUnlock || unlockId}" res="${effectiveResKey}" to user=${userId} (newlyAdded=${newlyAdded})`,
+        `grant unlock kind="${kind}" id="${targetUnlock || effectiveResKey}" res="${effectiveResKey}" to user=${userId} (newlyAdded=${newlyAdded})`,
       );
-      return { ok: true, id: targetUnlock || unlockId, resourceKey: effectiveResKey, kind, newlyAdded };
+      return { ok: true, id: targetUnlock || effectiveResKey, resourceKey: effectiveResKey, kind, newlyAdded };
     });
   },
 };
