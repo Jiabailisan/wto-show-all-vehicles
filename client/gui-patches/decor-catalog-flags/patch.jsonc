@@ -1,0 +1,19 @@
+{
+  "id": "jiabailisan-show-all-vehicles/decor-catalog-flags",
+  "title": "Append missing ship flags to the native catalog",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/customization/decoratortypeutils.nut",
+      "edits": [
+        {
+          "find": "find-flags.nut",
+          "replace": "replace-flags.nut"
+        }
+      ]
+    }
+  ]
+}

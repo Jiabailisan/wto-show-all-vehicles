@@ -1,0 +1,23 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-skin-selection",
+  "title": "Keep missing entries in native skin-selection",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/user/skins/skinspagepublisher.nut",
+      "edits": [
+        {
+          "find": "find-auto.nut",
+          "replace": "replace-auto.nut"
+        },
+        {
+          "find": "find-manual.nut",
+          "replace": "replace-manual.nut"
+        }
+      ]
+    }
+  ]
+}

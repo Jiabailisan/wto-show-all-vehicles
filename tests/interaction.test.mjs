@@ -12,9 +12,11 @@ test("grant and refresh callbacks: debounce, timeout, retry and stale response",
   const src = read("client/packs/gui.vromfs.bin/scripts/jiabailisan/showallvehicles.nut");
   const body = src.slice(src.indexOf("let pending"), src.lastIndexOf("return { wtoObtain }"));
   const harness = `
-let calls = [], tasks = [], notices = [], timers = []
+let calls = [], tasks = [], notices = [], timers = [], events = []
 local successes = 0
 local rejectTask = false
+let EATT_UPDATE_ENTITLEMENTS = 14
+let broadcastEvent = @(name, p = null) events.append({ name, p })
 let loc = @(k) k
 let showInfoMsgBox = @(s) notices.append(s)
 let matchingApiFunc = @(name, cb, args) calls.append({name, cb, args})
@@ -45,6 +47,7 @@ calls[1].cb({ok = false, error = "UNKNOWN_UNLOCK"})
 assert(notices.top() == "wto/showAllVehicles/unknownUnlock")
 tasks[0].done()
 assert(successes == 1 && timers.len() == 0)
+assert(events.len() == 1 && events[0].name == "ProfileUpdated" && events[0].p.transactionType == EATT_UPDATE_ENTITLEMENTS)
 click(unit)
 let oldTimer = timers.pop()
 oldTimer()

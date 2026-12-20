@@ -58,8 +58,13 @@ test("WT-Offline stock overlay", { skip: !WTO_STOCK || !WTO_SOURCE }, async t =>
     const name = "lang.vromfs.bin";
     const { pack } = applyModPackOverlays(read(name), name, mods);
     const menu = readArchive(pack).files.get("lang/menu.csv");
+    const menuText = Buffer.from(menu).toString();
+    assert.ok(menuText.includes("周年纪念"));
+    assert.ok(menuText.includes("1.97 维京狂怒"));
+    assert.ok(menuText.includes("decals/group/winter_movie"));
+    assert.ok(menuText.includes("title/title_2v2_master"));
     for (const [key, label] of [["aceCrew", "一键王牌"], ["aceOn", "一键王牌 维持ON"], ["aceOff", "一键王牌 维持OFF"]]) {
-      const row = Buffer.from(menu).toString().split("\n").find(s => s.includes(`wto/showAllVehicles/${key}\"`));
+      const row = menuText.split("\n").find(s => s.includes(`wto/showAllVehicles/${key}\"`));
       assert.ok(row?.includes(label), key);
     }
   });
@@ -93,16 +98,66 @@ test("WT-Offline stock overlay", { skip: !WTO_STOCK || !WTO_SOURCE }, async t =>
         t.diagnostic(`Bytecode compiled: ${scripts.length}`);
       }
     }
-    const modern = new Map([
-      ["profile-avatars-picker", "profileimagepicker"],
-      ["profile-medals-obtain-reactive", "medalpage"],
-      ["profile-decals-obtain-btn", "decalspage"],
-    ]);
-    const absent = [...modern].filter(([, page]) => !before.files.has(`reactivegui/user/${page}.nut`))
-      .map(([patch]) => `jiabailisan-show-all-vehicles/${patch}`);
+    const modernOnly = [
+      "native-background-focus",
+      "native-collection-member-tiles",
+      "native-collection-members",
+      "native-damage-empty",
+      "native-damage-options",
+      "native-damage-slots",
+      "native-decal-favorite",
+      "native-decal-search",
+      "native-decal-selection",
+      "native-decal-texture",
+      "native-decor-groups",
+      "native-identity-appearance",
+      "native-identity-background",
+      "native-identity-image-tiles",
+      "native-identity-images",
+      "native-identity-title-rows",
+      "native-identity-titles",
+      "native-medal-callback",
+      "native-medal-selection",
+      "native-profile-camo-actions",
+      "native-profile-camos",
+      "native-profile-decal-detail",
+      "native-profile-decal-favorite",
+      "native-profile-decal-hover",
+      "native-profile-decals",
+      "native-profile-medal-list",
+      "native-profile-sheets",
+      "native-sets-collection-list",
+      "native-sets-collections",
+      "native-sets-showcases",
+      "native-skin-selection",
+      "profile-avatars-picker",
+      "profile-background-obtain",
+      "profile-background-picker",
+      "profile-decals-obtain-btn",
+      "profile-medals-obtain-reactive",
+    ];
+    const absent = before.files.has("reactivegui/user/collectionspage.nut")
+      ? []
+      : modernOnly.map(patch => `jiabailisan-show-all-vehicles/${patch}`);
     assert.deepEqual(result.failures.filter(f => !absent.includes(f.patchId)), []);
-    assert.ok(result.applied.length >= 21 - absent.length);
+    assert.ok(result.applied.length >= 29);
     assert.ok(after.files.has("scripts/jiabailisan/showallvehicles.nut"));
+    if (before.files.has("reactivegui/user/collectionspage.nut")) {
+      for (const file of ["catalogids", "catalogmeta", "catalogmodel", "cataloggroups", "catalogskins"])
+        assert.ok(after.files.has(`scripts/jiabailisan/${file}.nut`));
+      for (const file of after.files.keys())
+        assert.doesNotMatch(file, /jiabailisan\/catalog\.(nut|tpl)$/);
+      const source = name => Buffer.from(after.files.get(`scripts/${name}.nut`)).toString();
+      assert.match(source("user/skins/skinspagepublisher"), /wtoMissing/);
+      assert.ok(source("user/decals/decalspagepublisher").includes("missingSelection(page) == null"));
+      assert.ok(source("customization/customizationwnd").includes("enabled = false"));
+      assert.ok(source("user/profilehandler").includes("wtoPlaceholder"));
+      assert.ok(source("customization/decoratortypeutils").includes("indexDecalTextures(index)"));
+      assert.ok(source("jiabailisan/catalogskins").includes("dldata/downloadable_skins.blk"));
+      for (const target of ["customization/customizationwnd", "user/skins/skinsview"])
+        assert.ok(source(target).includes("eachMissingSkin("), target);
+      assert.ok(source("collections/collectionspagepublisher").includes("placeholder = true"));
+    }
     if (before.files.has("reactivegui/user/medalpage.nut")) {
       const medals = Buffer.from(after.files.get("reactivegui/user/medalpage.nut")).toString();
       const buttonMargin = id => medals.split(`id = "${id}"`)[1]?.split("}")[0].match(/margin\s*=\s*(\[[^\]]+\])/u)?.[1];

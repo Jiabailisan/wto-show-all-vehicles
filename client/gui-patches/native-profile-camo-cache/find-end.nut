@@ -1,0 +1,3 @@
+}
+
+function onEventItemsShopUpdate(_) {

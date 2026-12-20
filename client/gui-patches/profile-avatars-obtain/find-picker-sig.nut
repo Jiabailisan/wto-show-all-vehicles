@@ -1,0 +1,1 @@
+  function applyOption(handler, doubleClick, footer = false) {

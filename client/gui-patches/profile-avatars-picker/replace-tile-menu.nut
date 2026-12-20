@@ -4,5 +4,5 @@
     function() {
       obtainOpen.set(false)
       if (selected.get() == idx)
-        act("footer")
+        act("obtain")
     })

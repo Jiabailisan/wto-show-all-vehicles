@@ -1,0 +1,27 @@
+{
+  "id": "jiabailisan-show-all-vehicles/profile-background-obtain",
+  "title": "Obtain locked profile backgrounds before allowing selection",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/user/profilehandler.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-select.nut",
+          "replace": "replace-select.nut"
+        },
+        {
+          "find": "find-obtain-op.nut",
+          "replace": "replace-obtain-op.nut"
+        }
+      ]
+    }
+  ]
+}

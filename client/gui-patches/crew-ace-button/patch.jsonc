@@ -9,7 +9,7 @@
   ],
   "variants": [
     {
-      "written_for": "2.61.0.58",
+      "written_for": "2.63.0.24",
       "file": "scripts/crew/crewwndhandler.nut",
       "edits": [
         {
@@ -27,6 +27,40 @@
         {
           "find": "find-init-screen.nut",
           "replace": "replace-init-screen.nut"
+        },
+        {
+          "find": "find-destroy.nut",
+          "replace": "replace-destroy.nut"
+        },
+        {
+          "find": "find-handler.nut",
+          "replace": "replace-handler.nut"
+        }
+      ]
+    },
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/crew/crewwndhandler.nut",
+      "edits": [
+        {
+          "find": "find-imports-a-261.nut",
+          "replace": "replace-imports-a-261.nut"
+        },
+        {
+          "find": "find-imports-b.nut",
+          "replace": "replace-imports-b.nut"
+        },
+        {
+          "find": "find-field.nut",
+          "replace": "replace-field.nut"
+        },
+        {
+          "find": "find-init-screen.nut",
+          "replace": "replace-init-screen.nut"
+        },
+        {
+          "find": "find-destroy.nut",
+          "replace": "replace-destroy.nut"
         },
         {
           "find": "find-handler.nut",

@@ -11,7 +11,6 @@
     let resKey = decor.id
     let self = this
     wtoObtain({ id = resKey, resourceKey = resKey, kind = "decal" }, function() {
-      broadcastEvent("ProfileUpdated")
       broadcastEvent("UnlocksCacheInvalidate")
       if (self?.isValid()) {
         self.decalsCache = null

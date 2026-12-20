@@ -9,7 +9,6 @@
       return
     }
     wtoObtain({ id = item.name, kind = "title" }, function() {
-      broadcastEvent("ProfileUpdated")
       broadcastEvent("UnlocksCacheInvalidate")
       broadcastEvent("MyStatsUpdated")
       if (!self?.isValid() || titlePickerView.get() == null)

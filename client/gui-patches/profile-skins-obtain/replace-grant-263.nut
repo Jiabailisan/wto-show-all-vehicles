@@ -2,12 +2,10 @@ function grantProfileSkin(id) {
   if (!isInMenu.get() || state == null || !isShown)
     return
   let skin = state.skins.findvalue(@(s) s.skinId == id)
-  if (skin == null || skin.isUnlocked)
+  if (skin == null || skin?.wtoMissing || skin.isUnlocked)
     return
   wtoObtain({ id, resourceKey = id, kind = "skin" }, function() {
-    broadcastEvent("ProfileUpdated")
     broadcastEvent("UnlocksCacheInvalidate")
-    getSkinsCache().clear()
     if (state == null)
       return
     let { skins, totalReceived } = getSkinsList()
@@ -21,4 +19,4 @@ function grantProfileSkin(id) {
 }
 
 let actions = {
-  obtain = @(_) grantProfileSkin(state.skin)
+  obtain = @(_) grantProfileSkin(state?.skin)

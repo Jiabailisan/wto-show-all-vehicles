@@ -1,0 +1,23 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-decal-classify",
+  "title": "Keep missing entries in native decal-classify",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/customization/decoratortypeutils.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-normalize.nut",
+          "replace": "replace-normalize.nut"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+    this.updateUnlockFav(name, descObj)

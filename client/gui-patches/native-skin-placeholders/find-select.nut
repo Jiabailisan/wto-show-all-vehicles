@@ -1,0 +1,1 @@
+    let skinNum = obj.getValue()

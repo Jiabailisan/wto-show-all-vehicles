@@ -1,0 +1,31 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-collection-members",
+  "title": "Keep missing entries in native collection-members",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/collections/collectionset.nut",
+      "edits": [
+        {
+          "find": "find-field.nut",
+          "replace": "replace-field.nut"
+        },
+        {
+          "find": "find-init.nut",
+          "replace": "replace-init.nut"
+        },
+        {
+          "find": "find-record.nut",
+          "replace": "replace-record.nut"
+        },
+        {
+          "find": "find-tiles.nut",
+          "replace": "replace-tiles.nut"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import "%scripts/customization/skinLocations.nut" as skinLocations

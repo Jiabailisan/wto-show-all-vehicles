@@ -1,3 +1,5 @@
+from "%globalScripts/charActionConsts.nut" import EATT_UPDATE_ENTITLEMENTS
+from "%sqStdLibs/helpers/subscriptions.nut" import broadcastEvent
 from "%scripts/dagui_library.nut" import *
 from "%scripts/matching/api.nut" import matchingApiFunc
 from "%scripts/tasker.nut" import addTask
@@ -47,8 +49,14 @@ function wtoObtain(params, onUpdated) {
     clearTimer(expire)
     if (errorKey != null)
       showInfoMsgBox(loc($"wto/showAllVehicles/{errorKey}"))
-    else
+    else {
+      broadcastEvent("ProfileUpdated", {
+        taskId = -1
+        action = "cln_upd_entitlements_full"
+        transactionType = EATT_UPDATE_ENTITLEMENTS
+      })
       onUpdated()
+    }
   }
   setTimeout(15.0, expire)
   let method = vehicle ? "wto_mod.show_all_vehicles.grant" : "wto_mod.show_all_vehicles.grant_unlock"

@@ -1,0 +1,2 @@
+  if (isDamageDecalsAvailable())
+    treeData.append({

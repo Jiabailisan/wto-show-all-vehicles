@@ -3,7 +3,6 @@ function grantProfileDecal(decal) {
     return
   let id = decal.id
   wtoObtain({ id, resourceKey = id, kind = "decal" }, function() {
-    broadcastEvent("ProfileUpdated")
     broadcastEvent("UnlocksCacheInvalidate")
     if (page == null)
       return

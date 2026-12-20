@@ -1,0 +1,1 @@
+    canPreview = isInMenu.get()

@@ -1,0 +1,1 @@
+      image = item.image

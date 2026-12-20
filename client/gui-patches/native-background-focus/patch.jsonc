@@ -1,0 +1,23 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-background-focus",
+  "title": "Keep missing entries in native background-focus",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "reactivegui/user/headerbgpicker.nut",
+      "edits": [
+        {
+          "find": "find-select.nut",
+          "replace": "replace-select.nut"
+        },
+        {
+          "find": "find-focus.nut",
+          "replace": "replace-focus.nut"
+        }
+      ]
+    }
+  ]
+}

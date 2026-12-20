@@ -116,6 +116,9 @@
     if (!partial && resp?.maintaining == false)
       return this.finishWtoAce(action, resp?.used == true ? "aceStopped" : null)
     action.refreshing <- true
+    clearTimer(action.timer)
+    let onRefreshTimeout = Callback(@() this.finishWtoAce(action, "refreshFailed", true), this)
+    action.timer = setTimeout(20, @() onRefreshTimeout())
     let created = addTask(
       char_send_action_and_load_profile("cln_upd_entitlements_full"),
       { showProgressBox = false },

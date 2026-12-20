@@ -7,7 +7,7 @@
   ],
   "variants": [
     {
-      "written_for": "2.61.0.58",
+      "written_for": "2.63.0.24",
       "file": "scripts/customization/decoratorbasetype.nut",
       "edits": [
         {
@@ -17,6 +17,84 @@
         {
           "find": "find-flags-visible.nut",
           "replace": "replace-flags-visible.nut"
+        },
+        {
+          "find": "find-flag-import.nut",
+          "replace": "replace-flag-import.nut"
+        },
+        {
+          "find": "find-flag-edit.nut",
+          "replace": "replace-flag-edit.nut"
+        },
+        {
+          "find": "find-decal-add.nut",
+          "replace": "replace-decal-add.nut"
+        },
+        {
+          "find": "find-decal-edit.nut",
+          "replace": "replace-decal-edit.nut"
+        },
+        {
+          "find": "find-unused-import.nut",
+          "replace": "replace-unused-import.nut"
+        },
+        {
+          "find": "find-unused-unlock.nut",
+          "replace": "replace-unused-unlock.nut"
+        },
+        {
+          "find": "find-unused-sony.nut",
+          "replace": "replace-unused-sony.nut"
+        },
+        {
+          "find": "find-unused-entitlement.nut",
+          "replace": "replace-unused-entitlement.nut"
+        }
+      ]
+    },
+    {
+      "written_for": "2.61.0.58",
+      "file": "scripts/customization/decoratorbasetype.nut",
+      "edits": [
+        {
+          "find": "find-base-visible-261.nut",
+          "replace": "replace-base-visible.nut"
+        },
+        {
+          "find": "find-flags-visible.nut",
+          "replace": "replace-flags-visible.nut"
+        },
+        {
+          "find": "find-flag-import.nut",
+          "replace": "replace-flag-import.nut"
+        },
+        {
+          "find": "find-flag-edit.nut",
+          "replace": "replace-flag-edit.nut"
+        },
+        {
+          "find": "find-decal-add.nut",
+          "replace": "replace-decal-add.nut"
+        },
+        {
+          "find": "find-decal-edit.nut",
+          "replace": "replace-decal-edit.nut"
+        },
+        {
+          "find": "find-unused-import.nut",
+          "replace": "replace-unused-import.nut"
+        },
+        {
+          "find": "find-unused-unlock.nut",
+          "replace": "replace-unused-unlock.nut"
+        },
+        {
+          "find": "find-unused-sony.nut",
+          "replace": "replace-unused-sony.nut"
+        },
+        {
+          "find": "find-unused-entitlement.nut",
+          "replace": "replace-unused-entitlement.nut"
         }
       ]
     }

@@ -1,0 +1,23 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-decal-search",
+  "title": "Keep missing entries in native decal-search",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/customization/decoratorutils.nut",
+      "edits": [
+        {
+          "find": "find-profile.nut",
+          "replace": "replace-profile.nut"
+        },
+        {
+          "find": "find-decor.nut",
+          "replace": "replace-decor.nut"
+        }
+      ]
+    }
+  ]
+}

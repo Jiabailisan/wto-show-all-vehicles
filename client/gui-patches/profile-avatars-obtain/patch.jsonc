@@ -19,6 +19,10 @@
           "replace": "replace-picker-label.nut"
         },
         {
+          "find": "find-picker-sig.nut",
+          "replace": "replace-picker-sig.nut"
+        },
+        {
           "find": "find-picker-action.nut",
           "replace": "replace-picker-action.nut"
         }

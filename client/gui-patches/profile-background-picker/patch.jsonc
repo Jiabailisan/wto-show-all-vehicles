@@ -1,0 +1,23 @@
+{
+  "id": "jiabailisan-show-all-vehicles/profile-background-picker",
+  "title": "List all profile backgrounds and mark those requiring acquisition",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/user/profileappearance.nut",
+      "edits": [
+        {
+          "find": "find-list.nut",
+          "replace": "replace-list.nut"
+        },
+        {
+          "find": "find-guard-263.nut",
+          "replace": "replace-guard-263.nut"
+        }
+      ]
+    }
+  ]
+}

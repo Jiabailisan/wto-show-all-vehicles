@@ -1,5 +1,3 @@
-function isSkinVisible(skinData) {
+function isSkinVisible(_skinData) {
   return true
-  let { isUnlocked, hideForLang, reqFeature, hideUntilUnlocked } = skinData
-  if (hideForLang?.indexof(getLanguageName()) != null)
-    return false
+}

@@ -1,0 +1,1 @@
+from "%scripts/dagui_natives.nut" import player_have_attachable, get_decal_cost_wp, player_have_skin, player_have_decal, get_num_attachables_slots, get_attachable_cost_gold

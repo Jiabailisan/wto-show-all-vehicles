@@ -6121,6 +6121,226 @@
           }
         ]
       }
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[3]",
+        "us_destroyer_fletcher_bennion"
+      ],
+      "name": "showByPlatform"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[3]",
+        "us_cruiser_baltimore_class"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[3]",
+        "us_battleship_mississippi"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[4]",
+        "us_destroyer_somers_davis"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[4]",
+        "us_destroyer_porter_1944"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[4]",
+        "us_cruiser_omaha_class_detroit"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[4]",
+        "us_cruiser_des_moines_class_newport_news"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_usa",
+        "ships",
+        "range[4]",
+        "us_battleship_oklahoma"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[2]",
+        "germ_destroyer_class1924_jaguar1941"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[2]",
+        "germ_battleship_ostfriesland"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[2]",
+        "germ_battleship_baden"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[3]",
+        "germ_sub_type_7"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[3]",
+        "germ_destroyer_class1936a_z25"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "ships",
+        "range[3]",
+        "germ_battlecruiser_mackensen_class"
+      ],
+      "name": "hideFeature"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "army",
+        "range[5]",
+        "uk_vickers_gbt_155"
+      ],
+      "name": "showByPlatform"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "helicopters",
+        "range[2]",
+        "ah_64d_lightweight_japan"
+      ],
+      "name": "showByPlatform"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_japan",
+        "ships",
+        "range[4]",
+        "jp_destroyer_suzutsuki"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "army",
+        "range[6]",
+        "it_fiat_6616_ub"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_italy",
+        "aviation",
+        "range[6]",
+        "iar_81c_db_605"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_china",
+        "army",
+        "range[5]",
+        "cn_t_34_85_tpo_50"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_germany",
+        "aviation",
+        "range[6]",
+        "fokker_d7"
+      ],
+      "name": "showOnlyWhenBought"
+    },
+    {
+      "op": "removeParam",
+      "path": [
+        "country_britain",
+        "aviation",
+        "range[6]",
+        "spad_13"
+      ],
+      "name": "showOnlyWhenBought"
     }
   ]
 }

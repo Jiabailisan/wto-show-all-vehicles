@@ -1,0 +1,31 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-identity-images",
+  "title": "Read-only native catalog placeholders: images",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/user/profileimagepicker.nut",
+      "edits": [
+        {
+          "find": "find-button.nut",
+          "replace": "replace-button.nut"
+        },
+        {
+          "find": "find-view.nut",
+          "replace": "replace-view.nut"
+        },
+        {
+          "find": "find-apply.nut",
+          "replace": "replace-apply.nut"
+        },
+        {
+          "find": "find-refresh.nut",
+          "replace": "replace-refresh.nut"
+        }
+      ]
+    }
+  ]
+}

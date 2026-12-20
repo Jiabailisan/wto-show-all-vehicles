@@ -1,0 +1,35 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-identity-appearance",
+  "title": "Read-only native catalog placeholders: appearance",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/user/profileappearance.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-background.nut",
+          "replace": "replace-background.nut"
+        },
+        {
+          "find": "find-frames.nut",
+          "replace": "replace-frames.nut"
+        },
+        {
+          "find": "find-avatars.nut",
+          "replace": "replace-avatars.nut"
+        },
+        {
+          "find": "find-guard-263.nut",
+          "replace": "replace-guard-263.nut"
+        }
+      ]
+    }
+  ]
+}

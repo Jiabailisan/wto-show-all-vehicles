@@ -3,7 +3,8 @@ function isUnlockVisible(unlockBlk, needCheckVisibilityByPlatform = true) {
     return false
 
   let uType = unlockBlk?.type
-  if (uType == "skin" || uType == "title" || uType == "pilot" || uType == "frame" || uType == "medal" || uType == "decal" || uType == "attachable")
+  if (uType == "skin" || uType == "title" || uType == "pilot" || uType == "frame" || uType == "medal"
+      || uType == "decal" || uType == "attachable" || uType == "background" || uType == "ship_flag" || uType == "flag")
     return true
 
   if (unlockBlk?.hidden)

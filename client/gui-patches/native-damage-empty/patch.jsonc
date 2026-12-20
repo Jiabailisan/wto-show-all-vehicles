@@ -1,0 +1,19 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-damage-empty",
+  "title": "Keep missing entries in native damage-empty",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/customization/damagedecals.nut",
+      "edits": [
+        {
+          "find": "find-types.nut",
+          "replace": "replace-types.nut"
+        }
+      ]
+    }
+  ]
+}

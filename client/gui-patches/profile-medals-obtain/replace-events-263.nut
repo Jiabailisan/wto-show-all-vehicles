@@ -2,7 +2,6 @@ function grantWtoMedal(id) {
   if (!id || getUnlockById(id)?.type != "medal" || isUnlockOpened(id, UNLOCKABLE_MEDAL))
     return
   wtoObtain({ id, kind = "medal" }, function() {
-    broadcastEvent("ProfileUpdated")
     broadcastEvent("UnlocksCacheInvalidate")
   })
 }
@@ -10,6 +9,8 @@ function grantWtoMedal(id) {
 eventbus_subscribe("wto.obtainMedal", function(p) {
   let profile = profileWnd.get()
   if (profile == null || profile.openId != p.openId || profile.sheet != "Medal" || profile.inputBlocked)
+    return
+  if (getUnlockById(p.id)?.type != "medal")
     return
   if (!p.menu)
     return grantWtoMedal(p.id)

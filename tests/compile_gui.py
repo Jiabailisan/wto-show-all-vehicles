@@ -20,7 +20,7 @@ for spec in ("daRg", "frp", "%globalScripts/sharedEnums.nut", "%sqstd/functools.
 ui_exports.update(("min max clamp loc XmbNode XmbContainer hdpx S_HOVER ALIGN_RIGHT ALIGN_BOTTOM "
                    "ROBJ_IMAGE ALIGN_CENTER ROBJ_SOLID FLEX_H FLOW_HORIZONTAL FLOW_VERTICAL "
                    "FLEX_V ROBJ_TEXTAREA SIZE_TO_CONTENT FLEX ROBJ_BOX S_ACTIVE ROBJ_9RECT "
-                   "KEEP_ASPECT_FIT Behaviors sw Watched Computed flex Picture calc_str_box").split())
+                   "TOVERFLOW_ELLIPSIS KEEP_ASPECT_FIT Behaviors sw Watched Computed flex Picture calc_str_box").split())
 gui._exports_of_module("%scripts/dagui_library.nut", archive, cache, native).add("get_dagui_mouse_cursor_pos")
 rows = []
 for index, name in enumerate(sys.argv[2:]):

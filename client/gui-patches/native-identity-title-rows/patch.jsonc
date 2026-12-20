@@ -1,0 +1,19 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-identity-title-rows",
+  "title": "Read-only native catalog placeholders: title-rows",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "reactivegui/user/titlepicker.nut",
+      "edits": [
+        {
+          "find": "find-row.nut",
+          "replace": "replace-row.nut"
+        }
+      ]
+    }
+  ]
+}

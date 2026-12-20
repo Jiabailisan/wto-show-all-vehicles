@@ -10,7 +10,6 @@
       return
     let self = this
     wtoObtain({ id = name, kind = "medal" }, function() {
-      broadcastEvent("ProfileUpdated")
       broadcastEvent("UnlocksCacheInvalidate")
       if (self?.isValid()) {
         let medalsObj = self.scene.findObject("medals_zone")

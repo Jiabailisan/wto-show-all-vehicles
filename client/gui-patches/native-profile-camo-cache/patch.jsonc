@@ -1,0 +1,31 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-profile-camo-cache",
+  "title": "Include cached downloadable skins and hidden units in profile skin cache",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/user/skins/skinscache.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-absent.nut",
+          "replace": "replace-absent.nut"
+        },
+        {
+          "find": "find-shop-visible.nut",
+          "replace": "replace-shop-visible.nut"
+        },
+        {
+          "find": "find-end.nut",
+          "replace": "replace-end.nut"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+    this.collectionItems = []
+    this.missingMembers = []

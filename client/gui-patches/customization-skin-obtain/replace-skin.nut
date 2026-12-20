@@ -15,7 +15,6 @@
     let fullSkinId = getSkinId(sourceUnitName, skinName)
     let self = this
     wtoObtain({ id = fullSkinId, resourceKey = fullSkinId, kind = "skin" }, function() {
-      broadcastEvent("ProfileUpdated")
       broadcastEvent("UnlocksCacheInvalidate")
       if (self?.isValid()) {
         self.updateSkinList()

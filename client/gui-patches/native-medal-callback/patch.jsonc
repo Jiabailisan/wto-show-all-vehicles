@@ -1,0 +1,19 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-medal-callback",
+  "title": "Keep missing entries in native medal-callback",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/user/usercard/usercardview.nut",
+      "edits": [
+        {
+          "find": "find-ignore.nut",
+          "replace": "replace-ignore.nut"
+        }
+      ]
+    }
+  ]
+}

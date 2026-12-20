@@ -23,7 +23,6 @@
       text = loc(locKey)
       action = function() {
         wtoObtain({ id = unlockId, resourceKey = resKey, kind = kind }, function() {
-          broadcastEvent("ProfileUpdated")
           broadcastEvent("UnlocksCacheInvalidate")
         })
       }

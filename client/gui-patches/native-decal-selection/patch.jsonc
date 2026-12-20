@@ -1,0 +1,19 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-decal-selection",
+  "title": "Keep missing entries in native decal-selection",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/user/decals/decalspagepublisher.nut",
+      "edits": [
+        {
+          "find": "find-cache.nut",
+          "replace": "replace-cache.nut"
+        }
+      ]
+    }
+  ]
+}

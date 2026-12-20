@@ -1,0 +1,31 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-damage-slots",
+  "title": "Keep missing entries in native damage-slots",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/customization/decormenuhandler.nut",
+      "edits": [
+        {
+          "find": "find-show.nut",
+          "replace": "replace-show.nut"
+        },
+        {
+          "find": "find-empty.nut",
+          "replace": "replace-empty.nut"
+        },
+        {
+          "find": "find-filter.nut",
+          "replace": "replace-filter.nut"
+        },
+        {
+          "find": "find-owned.nut",
+          "replace": "replace-owned.nut"
+        }
+      ]
+    }
+  ]
+}

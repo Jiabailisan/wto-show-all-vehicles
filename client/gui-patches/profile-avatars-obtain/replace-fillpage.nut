@@ -14,7 +14,6 @@
       return
     let self = this
     wtoObtain({ id = unlockId, kind = isPilot ? "pilot" : "frame" }, function() {
-      broadcastEvent("ProfileUpdated")
       broadcastEvent("UnlocksCacheInvalidate")
       if (self?.isValid() && "fillPage" in self)
         self.fillPage(listId)

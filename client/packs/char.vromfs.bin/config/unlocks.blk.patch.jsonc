@@ -1,0 +1,69 @@
+{
+  "ops": [
+    {
+      "op": "addBlock",
+      "path": [],
+      "name": "unlockable",
+      "block": {
+        "params": [
+          { "name": "id", "value": { "type": "string", "value": "title_explorer" } },
+          { "name": "type", "value": { "type": "string", "value": "title" } },
+          { "name": "chapter", "value": { "type": "string", "value": "title" } }
+        ],
+        "blocks": []
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [],
+      "name": "unlockable",
+      "block": {
+        "params": [
+          { "name": "id", "value": { "type": "string", "value": "title_brother_of_the_brush" } },
+          { "name": "type", "value": { "type": "string", "value": "title" } },
+          { "name": "chapter", "value": { "type": "string", "value": "title" } }
+        ],
+        "blocks": []
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [],
+      "name": "unlockable",
+      "block": {
+        "params": [
+          { "name": "id", "value": { "type": "string", "value": "title_chameleon" } },
+          { "name": "type", "value": { "type": "string", "value": "title" } },
+          { "name": "chapter", "value": { "type": "string", "value": "title" } }
+        ],
+        "blocks": []
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [],
+      "name": "unlockable",
+      "block": {
+        "params": [
+          { "name": "id", "value": { "type": "string", "value": "title_footballer" } },
+          { "name": "type", "value": { "type": "string", "value": "title" } },
+          { "name": "chapter", "value": { "type": "string", "value": "title" } }
+        ],
+        "blocks": []
+      }
+    },
+    {
+      "op": "addBlock",
+      "path": [],
+      "name": "unlockable",
+      "block": {
+        "params": [
+          { "name": "id", "value": { "type": "string", "value": "title_vk_quiz_expert" } },
+          { "name": "type", "value": { "type": "string", "value": "title" } },
+          { "name": "chapter", "value": { "type": "string", "value": "title" } }
+        ],
+        "blocks": []
+      }
+    }
+  ]
+}

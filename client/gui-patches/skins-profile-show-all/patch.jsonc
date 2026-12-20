@@ -11,6 +11,10 @@
       "file": "scripts/user/skins/skinscache.nut",
       "edits": [
         {
+          "find": "find-unused-imports.nut",
+          "replace": "replace-unused-imports.nut"
+        },
+        {
           "find": "find-visible.nut",
           "replace": "replace-visible.nut"
         },

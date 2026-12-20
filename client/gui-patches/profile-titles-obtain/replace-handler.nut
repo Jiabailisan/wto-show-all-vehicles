@@ -9,7 +9,6 @@
       return
     let self = this
     wtoObtain({ id = title, kind = "title" }, function() {
-      broadcastEvent("ProfileUpdated")
       broadcastEvent("UnlocksCacheInvalidate")
       broadcastEvent("MyStatsUpdated")
       if (self?.isValid()) {

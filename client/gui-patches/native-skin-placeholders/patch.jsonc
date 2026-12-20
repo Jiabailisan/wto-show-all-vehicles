@@ -1,0 +1,35 @@
+{
+  "id": "jiabailisan-show-all-vehicles/native-skin-placeholders",
+  "title": "Display missing skins in the native camouflage dropdown",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/customization/customizationwnd.nut",
+      "edits": [
+        {
+          "find": "find-imports.nut",
+          "replace": "replace-imports.nut"
+        },
+        {
+          "find": "find-index.nut",
+          "replace": "replace-index.nut"
+        },
+        {
+          "find": "find-rows.nut",
+          "replace": "replace-rows.nut"
+        },
+        {
+          "find": "find-select.nut",
+          "replace": "replace-select.nut"
+        },
+        {
+          "find": "find-obtain.nut",
+          "replace": "replace-obtain.nut"
+        }
+      ]
+    }
+  ]
+}

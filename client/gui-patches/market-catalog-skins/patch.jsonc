@@ -1,0 +1,23 @@
+{
+  "id": "jiabailisan-show-all-vehicles/market-catalog-skins",
+  "title": "Show available market skins while item definitions load",
+  "features": [
+    "Show All Vehicles & Right-Click Obtain"
+  ],
+  "variants": [
+    {
+      "written_for": "2.63.0.24",
+      "file": "scripts/customization/downloadabledecorators.nut",
+      "edits": [
+        {
+          "find": "find-cached.nut",
+          "replace": "replace-cached.nut"
+        },
+        {
+          "find": "find-partial.nut",
+          "replace": "replace-partial.nut"
+        }
+      ]
+    }
+  ]
+}

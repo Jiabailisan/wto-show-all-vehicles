@@ -381,12 +381,12 @@ function crewStatus(crewId: number, selection: { crews: Set<string>; off: Set<st
   return { ok: true, crewId, used: maintaining || selection.off.has(name), maintaining };
 }
 
-function readAceSelection(ctx: ModContextView, userId: string, seen: Set<string>, editing = false) {
+function readAceSelection(ctx: ModContextView, userId: string, seen: Set<string>) {
   try {
     const store = ctx.storage.forPlayer(userId);
     // The host also returns undefined on I/O errors. Never reset a known record.
     let raw = store.read();
-    if (raw === undefined && (editing || seen.has(userId))) raw = store.read();
+    if (raw === undefined && seen.has(userId)) raw = store.read();
     if (raw !== undefined) seen.add(userId);
     else if (seen.has(userId)) throw new Error('missing previous player data');
     const data = raw === undefined ? {} : raw;
@@ -578,7 +578,7 @@ export default {
       if (params.maintain !== undefined && typeof params.maintain !== 'boolean') {
         return { ok: false, error: 'INVALID_MAINTAIN' };
       }
-      const selection = readAceSelection(ctx, userId, seenAceStores, true);
+      const selection = readAceSelection(ctx, userId, seenAceStores);
       if (!selection) return { ok: false, error: 'ACE_STORAGE_UNAVAILABLE' };
       const { store, data, crews, off } = selection;
       const name = `c${crewId}`;
@@ -604,7 +604,7 @@ export default {
       let outcome: { skillsChanged: number; specsChanged: number } | undefined;
       const mutate = (profile: BlkBlockView): boolean => {
         outcome = upgradeCrewToAce(profile, crewId, crewCatalogue);
-        return outcome !== undefined;
+        return outcome !== undefined && (outcome.skillsChanged > 0 || outcome.specsChanged > 0);
       };
       let saved: BlkBlockView | undefined;
       try {
@@ -616,7 +616,8 @@ export default {
         return { ok: false, error: 'PROFILE_NOT_SAVED' };
       }
       if (!outcome) return { ok: false, error: 'CREW_NOT_FOUND' };
-      if (!saved) return { ok: false, error: 'PROFILE_NOT_SAVED' };
+      const changed = outcome.skillsChanged > 0 || outcome.specsChanged > 0;
+      if (changed && !saved) return { ok: false, error: 'PROFILE_NOT_SAVED' };
       // These are separate saves: never enable automatic upgrades before profile success.
       if (!crews.has(name)) {
         crews.add(name);

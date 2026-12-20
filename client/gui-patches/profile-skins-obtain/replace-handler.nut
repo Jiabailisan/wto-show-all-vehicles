@@ -12,7 +12,6 @@
     let resKey = skin.skinId
     let self = this
     wtoObtain({ id = resKey, resourceKey = resKey, kind = "skin" }, function() {
-      broadcastEvent("ProfileUpdated")
       broadcastEvent("UnlocksCacheInvalidate")
       if (self?.isValid()) {
         self.skinsCache = null
