@@ -1,7 +1,7 @@
 # WT-Offline 全载具与全外观显示及右键获取 / Show All Vehicles & Unlocks (Right-Click Obtain)
 
 - Mod ID: `jiabailisan.show-all-vehicles`
-- Version: `1.4.1`
+- Version: `1.4.2`
 - Author: `Jiabailisan`
 - Target: `WT-Offline` (`format: 1`, `api_version: "0.1-experimental"`, `2.61.0.*` / `2.63.0.*`)
 - License: [AGPL-3.0](LICENSE)
@@ -43,6 +43,10 @@
 - 获取载具或收藏品期间，同一目标的重复点击会被忽略，直到档案刷新完成。请求与刷新各有 15 秒超时，超时或保存异常请先检查档案。
 - 获取涂装只入库，不自动装备。头像框和舰旗使用独立名称。
 
+## 1.4.2 更新
+
+- 修复已获取的隐藏/区域/仅缓存贴花（如 `dmm_summer_greetings_decal`）在外观界面已解锁但点击无法贴上的问题：移除 `decorators-show-all` 中多余的 `decal-add` 与 `decal-edit` `!this.isAllowed(decoratorName)` 静默拦截，恢复原版 `set_decal_in_slot` / `enter_decal_mode` 行为（`2.63.0.24` 与 `2.61.0.58` 两个分支同步修复，清理对应 4 个旧补丁文件）。
+
 ## 1.4.1 更新
 
 - 修复本地已缓存皮肤（`dldata/downloadable_skins.blk` 中不在 `config/skins.blk` 的 635 条记录）仅显示占位无法选中的问题：通过 `decoratortypeutils.nut`、`skins.nut`、`skinscache.nut` 与 `adddecortocache.nut`（`native-skin-decorator-cached` / `isCachedSkin`）将含实际纹理子块的缓存皮肤完整接入可选、可获取与原生装饰缓存查询（消除 `Decorators Manager: ... was not found in the cache` 刷屏，保留 `*_tomoe` 等区域变体）。
@@ -69,7 +73,7 @@
 - 按类别、键结构、载具来源、价格目录及解锁类型校验，兼容舰旗 award 和六个旧名称。非卖品目录不完整；格式正确的未知非卖品键仍可能通过。
 
 ## 安装方法 / Installation
-1. 解压 `wto-show-all-vehicles-1.4.1.zip` 得到 `wto-show-all-vehicles/` 文件夹。
+1. 解压 `wto-show-all-vehicles-1.4.2.zip` 得到 `wto-show-all-vehicles/` 文件夹。
 2. 放入 WT-Offline 启动器模组目录（`mods/wto-show-all-vehicles/mod.jsonc`）。
 3. 在启动器「模组」页刷新并勾选本模组，启动游戏即可。
 4. 升级时先关闭游戏和本地服务器，备份旧模组并移出 mods，再解压新版。不要解压到游戏根目录。

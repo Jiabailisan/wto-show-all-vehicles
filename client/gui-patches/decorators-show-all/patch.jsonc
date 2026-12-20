@@ -27,14 +27,6 @@
           "replace": "replace-flag-edit.nut"
         },
         {
-          "find": "find-decal-add.nut",
-          "replace": "replace-decal-add.nut"
-        },
-        {
-          "find": "find-decal-edit.nut",
-          "replace": "replace-decal-edit.nut"
-        },
-        {
           "find": "find-unused-import.nut",
           "replace": "replace-unused-import.nut"
         },
@@ -71,14 +63,6 @@
         {
           "find": "find-flag-edit.nut",
           "replace": "replace-flag-edit.nut"
-        },
-        {
-          "find": "find-decal-add.nut",
-          "replace": "replace-decal-add.nut"
-        },
-        {
-          "find": "find-decal-edit.nut",
-          "replace": "replace-decal-edit.nut"
         },
         {
           "find": "find-unused-import.nut",
